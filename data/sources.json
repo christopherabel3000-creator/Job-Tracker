@@ -350,7 +350,7 @@
  },
  "Brookfield Residential": {
   "checked": "2026-12-01",
-  "failures": 0,
+  "failures": 1,
   "feeds": [
    {
     "host": "brookfield.wd5.myworkdayjobs.com",
@@ -410,7 +410,7 @@
  },
  "Cambridge Associates": {
   "checked": "2026-12-01",
-  "failures": 2,
+  "failures": 3,
   "feeds": [
    {
     "host": "cambridgeassociates.wd5.myworkdayjobs.com",
@@ -453,7 +453,7 @@
  },
  "Cardlytics": {
   "checked": "2026-12-01",
-  "failures": 2,
+  "failures": 3,
   "feeds": [
    {
     "host": "cardlytics.wd5.myworkdayjobs.com",
@@ -1038,7 +1038,7 @@
  },
  "Hancock Whitney": {
   "checked": "2026-12-01",
-  "failures": 0,
+  "failures": 1,
   "feeds": [
    {
     "host": "hancockwhitney.wd5.myworkdayjobs.com",
@@ -1433,7 +1433,7 @@
  },
  "Moelis": {
   "checked": "2026-12-01",
-  "failures": 0,
+  "failures": 1,
   "feeds": [
    {
     "host": "moelis.wd1.myworkdayjobs.com",
@@ -1506,7 +1506,7 @@
  },
  "NCR Atleos": {
   "checked": "2026-12-01",
-  "failures": 0,
+  "failures": 1,
   "feeds": [
    {
     "host": "ncratleos.wd1.myworkdayjobs.com",
@@ -1775,7 +1775,7 @@
  },
  "Pretium": {
   "checked": "2026-12-01",
-  "failures": 0,
+  "failures": 1,
   "feeds": [
    {
     "slug": "pretiumpartnersllc",
@@ -1804,7 +1804,7 @@
  },
  "Prudential": {
   "checked": "2026-12-01",
-  "failures": 0,
+  "failures": 1,
   "feeds": [
    {
     "host": "pru.wd5.myworkdayjobs.com",
@@ -1871,7 +1871,7 @@
  },
  "Regions Bank": {
   "checked": "2026-12-01",
-  "failures": 0,
+  "failures": 1,
   "feeds": [
    {
     "host": "regions.wd5.myworkdayjobs.com",
@@ -2091,7 +2091,7 @@
  },
  "T. Rowe Price": {
   "checked": "2026-12-01",
-  "failures": 0,
+  "failures": 1,
   "feeds": [
    {
     "host": "troweprice.wd5.myworkdayjobs.com",
@@ -2182,7 +2182,7 @@
  },
  "Truist": {
   "checked": "2026-12-01",
-  "failures": 2,
+  "failures": 3,
   "feeds": [
    {
     "host": "truist.wd1.myworkdayjobs.com",
