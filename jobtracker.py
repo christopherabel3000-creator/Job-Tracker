@@ -51,21 +51,50 @@ def session():
 HTTP = session()
 
 
+import threading
+
+# Workday and some career sites refuse bursts of requests, so those hosts get a few at a time, with retries.
+SLOW_HOSTS = ("myworkdayjobs.com", "oraclecloud.com", "/search-results")
+SLOW_GATE = threading.Semaphore(3)
+
+
+def _request(method, url, **kw):
+    slow = any(h in url for h in SLOW_HOSTS)
+    for attempt in range(4 if slow else 1):
+        try:
+            if slow:
+                with SLOW_GATE:
+                    r = HTTP.request(method, url, timeout=TIMEOUT, **kw)
+                    time.sleep(0.25)
+            else:
+                r = HTTP.request(method, url, timeout=TIMEOUT, **kw)
+        except Exception:
+            if not slow:
+                return None
+            time.sleep(2 * (attempt + 1))
+            continue
+        if r.status_code in (429, 503) and slow:
+            time.sleep(3 * (attempt + 1))
+            continue
+        return r
+    return None
+
+
 def get_json(url, **kw):
+    r = _request("GET", url, **kw)
+    if r is None or r.status_code != 200:
+        return None
     try:
-        r = HTTP.get(url, timeout=TIMEOUT, **kw)
-        if r.status_code != 200:
-            return None
         return r.json()
     except Exception:
         return None
 
 
 def post_json(url, body, **kw):
+    r = _request("POST", url, json=body, headers={"Content-Type": "application/json", "Accept": "application/json"}, **kw)
+    if r is None or r.status_code != 200:
+        return None
     try:
-        r = HTTP.post(url, json=body, timeout=TIMEOUT, headers={"Content-Type": "application/json", "Accept": "application/json"}, **kw)
-        if r.status_code != 200:
-            return None
         return r.json()
     except Exception:
         return None
@@ -175,7 +204,7 @@ def probe_slug(slug, company_name, try_workday=False):
     return found
 
 
-WORKDAY_HOSTS = ["wd1", "wd5", "wd3", "wd12", "wd501"]
+WORKDAY_HOSTS = ["wd1", "wd5"]
 
 
 def workday_site_works(host, tenant, site):
@@ -186,11 +215,8 @@ def workday_site_works(host, tenant, site):
 def probe_workday(tenant):
     for wd in WORKDAY_HOSTS:
         host = f"{tenant}.{wd}.myworkdayjobs.com"
-        try:
-            r = HTTP.get(f"https://{host}/", timeout=8, allow_redirects=True)
-        except Exception:
-            continue
-        if r.status_code >= 500:
+        r = _request("GET", f"https://{host}/", allow_redirects=True)
+        if r is None or r.status_code >= 500:
             continue
         f = feed_from_url(r.url) or feed_from_url(r.text[:200000])
         sites = [f["site"]] if f and f["type"] == "workday" else []
@@ -471,11 +497,8 @@ def workday_fetch(feed):
 
 
 def phenom_page(feed, word, start):
-    try:
-        r = HTTP.get(f"{feed['base']}/search-results", params={"keywords": word, "from": start, "s": 1}, timeout=TIMEOUT)
-    except Exception:
-        return None
-    if r.status_code != 200:
+    r = _request("GET", f"{feed['base']}/search-results", params={"keywords": word, "from": start, "s": 1})
+    if r is None or r.status_code != 200:
         return None
     i = r.text.find('"eagerLoadRefineSearch"')
     if i < 0:
