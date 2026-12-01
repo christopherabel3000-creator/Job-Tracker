@@ -39,6 +39,18 @@
   "url": "https://hcgn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/50536",
   "where": "Atlanta, GA (23 miles away)"
  },
+ "dataannotation|credit analyst ai trainer|remote": {
+  "company": "DataAnnotation",
+  "first_seen": "2026-12-01",
+  "last_seen": "2026-12-01",
+  "notes": [
+   "link goes through BeBee"
+  ],
+  "posted": "2026-11-24",
+  "title": "Credit Analyst - AI Trainer",
+  "url": "https://bebee.com/us/jobs/credit-analyst-ai-trainer-dataannotation-riverside-ca--t7xk-974193720",
+  "where": "Remote"
+ },
  "jpmorgan chase|hiring event associate banker 30 hours central atlanta ga west area multiple locations|atlanta ga 23 miles away": {
   "company": "JPMorgan Chase",
   "first_seen": "start",
@@ -78,6 +90,26 @@
   "title": "Relationship Banker I - Hapeville Branch",
   "url": "https://regions.wd5.myworkdayjobs.com/en-US/Regions_Careers/job/Hapeville-GA---Hapeville-Branch-Atlanta-GA/Relationship-Banker-I---Hapeville-Branch_R107863",
   "where": "Hapeville, GA (28 miles away)"
+ },
+ "regions bank|relationship banker i norcross branch|norcross ga 24 miles away": {
+  "company": "Regions Bank",
+  "first_seen": "2026-12-01",
+  "last_seen": "2026-12-01",
+  "notes": [],
+  "posted": "",
+  "title": "Relationship Banker I - Norcross Branch",
+  "url": "https://regions.wd5.myworkdayjobs.com/en-US/Regions_Careers/job/Norcross-GA---Norcross-Branch-Atlanta-GA/Relationship-Banker-I---Norcross-Branch_R107824",
+  "where": "Norcross, GA (24 miles away)"
+ },
+ "regions bank|relationship banker i rome main branch|rome ga 35 miles away": {
+  "company": "Regions Bank",
+  "first_seen": "2026-12-01",
+  "last_seen": "2026-12-01",
+  "notes": [],
+  "posted": "",
+  "title": "Relationship Banker I - Rome Main Branch",
+  "url": "https://regions.wd5.myworkdayjobs.com/en-US/Regions_Careers/job/Rome-GA---Rome-Main-Office-Branch/Relationship-Banker-I---Rome-Main-Branch_R107683",
+  "where": "Rome, GA (35 miles away)"
  },
  "regions bank|relationship banker ii midway branch|alpharetta ga 19 miles away": {
   "company": "Regions Bank",
