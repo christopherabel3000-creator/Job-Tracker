@@ -60,8 +60,22 @@ WORKDAY_GATE = threading.Semaphore(1)  # Workday limits requests across all its 
 BAD = {}
 
 
+BLOCKED = set()          # Workday server groups that refused us this run
+READ_DEADLINE = [None]   # set when board reading starts
+
+
+def _cluster(url):
+    m = re.search(r"\.(wd\d+)\.myworkdayjobs\.com", url)
+    return m.group(1) if m else None
+
+
 def _request(method, url, **kw):
     slow = any(h in url for h in SLOW_HOSTS)
+    cluster = _cluster(url)
+    if cluster in BLOCKED:
+        return None
+    if READ_DEADLINE[0] and time.time() > READ_DEADLINE[0] and slow:
+        return None
     tries = 6 if slow else 1
     for attempt in range(tries):
         try:
@@ -82,6 +96,10 @@ def _request(method, url, **kw):
                 log(f"  {url.split('/')[2]} failed: {type(e).__name__}")
             time.sleep(2 * (attempt + 1))
             continue
+        if r.status_code in (429, 503) and cluster and attempt >= 1:
+            BLOCKED.add(cluster)
+            log(f"  Workday ({cluster}) is refusing requests right now; skipping its boards until the next run")
+            return None
         if r.status_code in (429, 503) and slow:
             if attempt == tries - 1:
                 log(f"  {url.split('/')[2]} kept saying 'too many requests'")
@@ -786,14 +804,18 @@ def main():
             seen_feeds.add(k)
             unique_work.append((name, f))
     log(f"Reading {len(unique_work)} job boards")
+    READ_DEADLINE[0] = time.time() + SETTINGS.get("reading_minutes_per_run", 25) * 60
     found = []
     status = {}
+    failed_today = set()
     with cf.ThreadPoolExecutor(16) as pool:
         results = pool.map(lambda w: fetch_feed(w[1]), unique_work)
         for (name, f), jobs in zip(unique_work, results):
             src = sources[name]
             if jobs is None:
-                src["failures"] = src.get("failures", 0) + 1
+                failed_today.add(name)
+                if not (f.get("host") and _cluster("https://" + f["host"]) in BLOCKED):
+                    src["failures"] = src.get("failures", 0) + 1
                 status[name] = "board did not answer today"
                 if src["failures"] >= 5:
                     src["feeds"], src["checked"] = [], "2000-01-01"  # look for the board again tomorrow
@@ -835,6 +857,9 @@ def main():
         old = store.get(key, {})
         store[key] = {"title": j["title"], "company": j["company"], "where": j["where"], "url": j["url"], "posted": j.get("posted", ""),
                       "notes": j["notes"], "first_seen": old.get("first_seen") or ("start" if first_run else TODAY), "last_seen": TODAY}
+    for v in store.values():
+        if v["company"] in failed_today:
+            v["last_seen"] = TODAY  # its board didn't answer today, so don't treat its jobs as closed
     # drop jobs that have been gone for a few days (closed or filled)
     cutoff = (NOW.date() - dt.timedelta(days=SETTINGS.get("forget_after_missing_days", 3))).isoformat()
     store = {k: v for k, v in store.items() if v["last_seen"] >= cutoff}
