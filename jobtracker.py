@@ -56,15 +56,20 @@ import threading
 # Workday and some career sites refuse bursts of requests, so those hosts get a few at a time, with retries.
 SLOW_HOSTS = ("myworkdayjobs.com", "oraclecloud.com", "/search-results")
 SLOW_GATE = threading.Semaphore(3)
+WORKDAY_GATE = threading.Semaphore(1)  # Workday limits requests across all its companies
 BAD = {}
 
 
 def _request(method, url, **kw):
     slow = any(h in url for h in SLOW_HOSTS)
-    tries = 5 if slow else 1
+    tries = 6 if slow else 1
     for attempt in range(tries):
         try:
-            if slow:
+            if "myworkdayjobs.com" in url:
+                with WORKDAY_GATE:
+                    r = HTTP.request(method, url, timeout=TIMEOUT, **kw)
+                    time.sleep(1.0 if r.status_code != 429 else 20)
+            elif slow:
                 with SLOW_GATE:
                     r = HTTP.request(method, url, timeout=TIMEOUT, **kw)
                     time.sleep(0.25)
