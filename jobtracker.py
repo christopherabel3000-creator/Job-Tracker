@@ -56,6 +56,7 @@ import threading
 # Workday and some career sites refuse bursts of requests, so those hosts get a few at a time, with retries.
 SLOW_HOSTS = ("myworkdayjobs.com", "oraclecloud.com", "/search-results")
 SLOW_GATE = threading.Semaphore(3)
+BAD = {}
 
 
 def _request(method, url, **kw):
@@ -68,14 +69,21 @@ def _request(method, url, **kw):
                     time.sleep(0.25)
             else:
                 r = HTTP.request(method, url, timeout=TIMEOUT, **kw)
-        except Exception:
+        except Exception as e:
             if not slow:
                 return None
+            if attempt == 3:
+                log(f"  {url.split('/')[2]} failed: {type(e).__name__}")
             time.sleep(2 * (attempt + 1))
             continue
         if r.status_code in (429, 503) and slow:
             time.sleep(3 * (attempt + 1))
             continue
+        if slow and r.status_code != 200:
+            host = url.split("/")[2]
+            BAD[host] = BAD.get(host, 0) + 1
+            if BAD[host] <= 3:
+                log(f"  {host} answered {r.status_code}: {r.text[:150]!r}")
         return r
     return None
 
