@@ -1,0 +1,349 @@
+# Companies the tracker checks every morning.
+#
+# One company per line. The simplest line is just the name:
+#   Henssler Financial
+# The tracker then tries to find the company's job board by itself.
+#
+# To help it, add hints after a bar, separated by commas, then optionally the company's website after a second bar:
+#   Truist | truist | truist.com
+# A hint can be a short name the company uses on its job board, or a full link to its job board.
+# Lines starting with # are notes and are skipped.
+
+## Banks and credit unions
+Truist | truist | truist.com
+Regions Bank | regions | regions.com
+Synovus | synovus | synovus.com
+Ameris Bank | ameris, amerisbank | amerisbank.com
+Wells Fargo | wellsfargo, wf | wellsfargojobs.com
+Bank of America | bankofamerica, bofa | bankofamerica.com
+JPMorgan Chase | https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001 | jpmorganchase.com
+Citi | citi | citigroup.com
+Fifth Third Bank | fifththird, 53 | 53.com
+PNC | pnc | pnc.com
+U.S. Bank | usbank | usbank.com
+Capital One | capitalone | capitalonecareers.com
+TD Bank | td | td.com
+Citizens Bank | citizens | citizensbank.com
+KeyBank | keybank, key | key.com
+Huntington Bank | huntington | huntington.com
+Bank OZK | ozk, bankozk | ozk.com
+Cadence Bank | cadencebank, cadence | cadencebank.com
+Pinnacle Financial Partners | pinnacle, pnfp | pnfp.com
+First Horizon | firsthorizon | firsthorizon.com
+ServisFirst Bank | servisfirst | servisfirstbank.com
+Renasant Bank | renasant | renasantbank.com
+United Community Bank | ucbi, unitedcommunitybank | ucbi.com
+SouthState Bank | southstate | southstatebank.com
+Colony Bank | colonybank | colony.bank
+Wintrust | wintrust | wintrust.com
+Trustmark | trustmark | trustmark.com
+Hancock Whitney | hancockwhitney | hancockwhitney.com
+BankUnited | bankunited | bankunited.com
+Atlantic Union Bank | atlanticunion | atlanticunionbank.com
+Fidelity Bank Georgia | lionbank, fidelitysouthern | lionbank.com
+Piedmont Bank | piedmontbank | piedmont.bank
+Thomasville National Bank | tnbank | tnbank.net
+First Citizens Bank | firstcitizens | firstcitizens.com
+Synchrony | synchrony | synchrony.com
+Ally Financial | ally | ally.com
+American Express | amex, americanexpress | americanexpress.com
+Discover Financial | discover | discover.com
+Goldman Sachs | goldmansachs | goldmansachs.com
+Morgan Stanley | morganstanley, ms | morganstanley.com
+UBS | ubs | ubs.com
+Barclays | barclays | barclays.com
+HSBC | hsbc | hsbc.com
+BMO | bmo | bmo.com
+Santander | santander | santanderus.com
+Delta Community Credit Union | deltacommunity, deltacommunitycu | deltacommunitycu.com
+LGE Community Credit Union | lgeccu | lgeccu.org
+Georgia's Own Credit Union | georgiasown | georgiasown.org
+Associated Credit Union | acuonline | acuonline.org
+Credit Union of Georgia | cuofga | cuofga.org
+Georgia United Credit Union | gucu | gucu.org
+Peach State Federal Credit Union | peachstatefcu | peachstatefcu.org
+Atlanta Postal Credit Union | apcu | apcu.com
+Navy Federal Credit Union | navyfederal | navyfederal.org
+PenFed Credit Union | penfed | penfed.org
+
+## Wealth management, brokerage, and advisors
+Merrill Lynch | bankofamerica | ml.com
+Raymond James | raymondjames | raymondjames.com
+Edward Jones | edwardjones | edwardjones.com
+Charles Schwab | schwab | schwab.com
+Fidelity Investments | fmr, fidelity | fidelity.com
+Vanguard | vanguard | vanguard.com
+Ameriprise Financial | ameriprise | ameriprise.com
+LPL Financial | lpl, lplfinancial | lpl.com
+Stifel | stifel | stifel.com
+Robert W. Baird | baird, rwbaird | rwbaird.com
+Janney Montgomery Scott | janney | janney.com
+RBC Wealth Management | rbc | rbc.com
+Wells Fargo Advisors | wellsfargo | wellsfargoadvisors.com
+Northern Trust | ntrs, northerntrust | northerntrust.com
+BNY | bnymellon, bny | bny.com
+State Street | statestreet | statestreet.com
+Brown Brothers Harriman | bbh | bbh.com
+Bessemer Trust | bessemertrust, bessemer | bessemertrust.com
+AllianceBernstein | alliancebernstein, ab | alliancebernstein.com
+Focus Partners Wealth | focuspartners, focusfinancialpartners | focuspartners.com
+Fisher Investments | fisherinvestments | fisherinvestments.com
+Creative Planning | creativeplanning | creativeplanning.com
+Mariner | mariner, marinerwealthadvisors | mariner.com
+Cerity Partners | ceritypartners | ceritypartners.com
+CAPTRUST | captrust | captrust.com
+Wealth Enhancement Group | wealthenhancement, weg | wealthenhancement.com
+Mercer Advisors | merceradvisors | merceradvisors.com
+Wealthspire Advisors | wealthspire | wealthspire.com
+Beacon Pointe | beaconpointe | beaconpointe.com
+Carson Group | carsongroup, carson | carsongroup.com
+Edelman Financial Engines | edelmanfinancialengines, edelman | edelmanfinancialengines.com
+Corient | corient | corient.com
+Homrich Berg | homrichberg | homrichberg.com
+SignatureFD | signaturefd | signaturefd.com
+Balentine | balentine | balentine.com
+Henssler Financial | henssler | henssler.com
+Tutterow Group | tutterowgroup | tutterowgroup.com
+Synovus Trust | synovus | synovus.com
+Alex. Brown | raymondjames | alexbrown.com
+Sanctuary Wealth | sanctuarywealth | sanctuarywealth.com
+Hightower Advisors | hightower, hightoweradvisors | hightoweradvisors.com
+Savant Wealth Management | savantwealth | savantwealth.com
+Captrust Advisors | captrust | captrust.com
+Brown Advisory | brownadvisory | brownadvisory.com
+Truist Wealth | truist | truist.com
+Equitable | equitable | equitable.com
+Principal Financial Group | principal | principal.com
+Lincoln Financial | lincolnfinancial, lfg | lincolnfinancial.com
+Prudential | prudential | prudential.com
+MetLife | metlife | metlife.com
+Nationwide | nationwide | nationwide.com
+TIAA | tiaa | tiaa.org
+Empower | empower | empower.com
+Voya Financial | voya | voya.com
+
+## Investment banks and research
+Truist Securities | truist | truistsecurities.com
+Stephens | stephens, stephensinc | stephens.com
+Piper Sandler | pipersandler | pipersandler.com
+KeyBanc Capital Markets | keybank | key.com
+Jefferies | jefferies | jefferies.com
+Lazard | lazard | lazard.com
+Houlihan Lokey | houlihanlokey, hl | hl.com
+William Blair | williamblair | williamblair.com
+Moelis | moelis | moelis.com
+Evercore | evercore | evercore.com
+Harris Williams | harriswilliams | harriswilliams.com
+Lincoln International | lincolninternational | lincolninternational.com
+Capstone Partners | capstonepartners | capstonepartners.com
+D.A. Davidson | dadavidson | dadavidson.com
+Raymond James Capital Markets | raymondjames | raymondjames.com
+Morningstar | morningstar | morningstar.com
+Moody's | moodys | moodys.com
+S&P Global | spgi, spglobal | spglobal.com
+MSCI | msci | msci.com
+Fitch Ratings | fitch, fitchratings | fitch.group
+KBRA | kbra | kbra.com
+FactSet | factset | factset.com
+Intercontinental Exchange | ice, theice | ice.com
+Equifax | equifax | equifax.com
+TransUnion | transunion | transunion.com
+Experian | experian | experian.com
+
+## Asset managers, private equity, and private credit
+Invesco | invesco, ivz | invesco.com
+Earnest Partners | earnestpartners | earnestpartners.com
+Atlanta Capital Management | morganstanley | atlcap.com
+Peachtree Group | peachtreegroup, peachtree | peachtreegroup.com
+Roark Capital | roarkcapital, roark | roarkcapital.com
+Jamestown | jamestown, jamestownlp | jamestownlp.com
+Cousins Properties | cousinsproperties, cousins | cousins.com
+Monarch Private Capital | monarchprivatecapital | monarchprivate.com
+TTV Capital | ttvcapital | ttv.vc
+Sixth Street | sixthstreet | sixthstreet.com
+Blackstone | blackstone | blackstone.com
+KKR | kkr | kkr.com
+Apollo | apollo, apolloglobal | apollo.com
+Ares Management | ares, aresmgmt | aresmgmt.com
+Blue Owl | blueowl | blueowl.com
+Carlyle | carlyle | carlyle.com
+Brookfield | brookfield | brookfield.com
+Oaktree Capital | oaktree, oaktreecapital | oaktreecapital.com
+Golub Capital | golubcapital, golub | golubcapital.com
+Churchill Asset Management | churchillam | churchillam.com
+Monroe Capital | monroecapital | monroecap.com
+Hercules Capital | herculescapital | htgc.com
+Main Street Capital | mainstcapital | mainstcapital.com
+Federated Hermes | federatedhermes | federatedhermes.com
+T. Rowe Price | troweprice | troweprice.com
+Franklin Templeton | franklintempleton | franklintempleton.com
+BlackRock | blackrock | blackrock.com
+PIMCO | pimco | pimco.com
+Nuveen | nuveen | nuveen.com
+Neuberger Berman | neubergerberman, nb | nb.com
+Lord Abbett | lordabbett | lordabbett.com
+Dimensional Fund Advisors | dimensional | dimensional.com
+Wellington Management | wellington | wellington.com
+Capital Group | capitalgroup | capitalgroup.com
+Hamilton Lane | hamiltonlane | hamiltonlane.com
+StepStone Group | stepstonegroup, stepstone | stepstonegroup.com
+Cambridge Associates | cambridgeassociates | cambridgeassociates.com
+Mesirow | mesirow | mesirow.com
+
+## Real estate finance and private lenders (like Avila)
+Avila Real Estate Capital | avila, avilarecapital, avilarealestatecapital | avilarecapital.com
+Ascent Developer Solutions | ascentds | ascentds.com
+Builders Capital | builderscapital | builderscapital.com
+Kiavi | kiavi | kiavi.com
+Lima One Capital | limaone, limaonecapital | limaone.com
+RCN Capital | rcncapital | rcncapital.com
+Groundfloor | groundfloor | groundfloor.com
+Easy Street Capital | easystreetcapital | easystreetcap.com
+Toorak Capital | toorakcapital | toorakcapital.com
+CoreVest | corevest | cvest.com
+Anchor Loans | anchorloans | anchorloans.com
+Constructive Capital | constructivecapital, constructiveloans | constructiveloans.com
+Roc360 | roc360 | roc360.com
+Walker & Dunlop | walkerdunlop, walkeranddunlop | walkerdunlop.com
+Berkadia | berkadia | berkadia.com
+Greystone | greystone | greystone.com
+Arbor Realty Trust | arbor, arborrealty | arbor.com
+Northmarq | northmarq | northmarq.com
+Lument | lument | lument.com
+Ready Capital | readycapital | readycapital.com
+Newmark | newmark, nmrk | nmrk.com
+CBRE | cbre | cbre.com
+JLL | jll | jll.com
+Cushman & Wakefield | cushmanwakefield, cushman | cushmanwakefield.com
+Colliers | colliers | colliers.com
+Marcus & Millichap | marcusmillichap | marcusmillichap.com
+Ackman-Ziff | ackmanziff | ackmanziff.com
+Trimont | trimont | trimont.com
+LoanCore Capital | loancore | loancore.com
+Bridge Investment Group | bridgeig | bridgeig.com
+Benefit Street Partners | benefitstreetpartners, bsp | benefitstreetpartners.com
+Fundrise | fundrise | fundrise.com
+Lendio | lendio | lendio.com
+Velocity Mortgage Capital | velocitymortgage | velocitymortgage.com
+Pretium | pretium | pretium.com
+Invitation Homes | invitationhomes | invitationhomes.com
+Tricon Residential | tricon | triconresidential.com
+
+## Homebuilders (finance roles)
+PulteGroup | pultegroup, pulte | pultegroupinc.com
+Ashton Woods | ashtonwoods | ashtonwoods.com
+Smith Douglas Homes | smithdouglas | smithdouglas.com
+Traton Homes | traton | tratonhomes.com
+D.R. Horton | drhorton | drhorton.com
+Lennar | lennar | lennar.com
+Toll Brothers | tollbrothers | tollbrothers.com
+Taylor Morrison | taylormorrison | taylormorrison.com
+Meritage Homes | meritagehomes | meritagehomes.com
+Century Communities | centurycommunities | centurycommunities.com
+Dream Finders Homes | dreamfindershomes | dreamfindershomes.com
+NVR | nvr, nvrinc | nvrinc.com
+LGI Homes | lgihomes | lgihomes.com
+Brookfield Residential | brookfieldresidential | brookfieldresidential.com
+
+## Fintech and payments
+Global Payments | globalpayments | globalpayments.com
+Fiserv | fiserv | fiserv.com
+Worldpay | worldpay | worldpay.com
+Elavon | elavon | elavon.com
+Greenlight | greenlight | greenlight.com
+Bakkt | bakkt | bakkt.com
+Cardlytics | cardlytics | cardlytics.com
+Repay | repay | repay.com
+BitPay | bitpay | bitpay.com
+Payscape | payscape | payscape.com
+NCR Atleos | ncratleos, atleos | ncratleos.com
+NCR Voyix | ncrvoyix, ncr | ncrvoyix.com
+OneMain Financial | onemain, omf | onemainfinancial.com
+Upgrade | upgrade | upgrade.com
+SoFi | sofi | sofi.com
+Brex | brex | brex.com
+Ramp | ramp | ramp.com
+Mercury | mercury | mercury.com
+Carta | carta | carta.com
+Addepar | addepar | addepar.com
+Orion | orion, orionadvisor | orion.com
+Envestnet | envestnet | envestnet.com
+Betterment | betterment | betterment.com
+Wealthfront | wealthfront | wealthfront.com
+Robinhood | robinhood | robinhood.com
+Plaid | plaid | plaid.com
+Stripe | stripe | stripe.com
+Affirm | affirm | affirm.com
+Klarna | klarna | klarna.com
+Chime | chime | chime.com
+Marqeta | marqeta | marqeta.com
+Pagaya | pagaya | pagaya.com
+Petal | petal | petalcard.com
+Arcadia | arcadia | arcadia.com
+Pipe | pipe | pipe.com
+Fundbox | fundbox | fundbox.com
+Bluevine | bluevine | bluevine.com
+Kabbage | americanexpress | kabbage.com
+Yieldstreet | yieldstreet | yieldstreet.com
+Percent | percent | percent.com
+iCapital | icapital, icapitalnetwork | icapital.com
+CAIS | cais | caisgroup.com
+Moneylion | moneylion | moneylion.com
+
+## Atlanta-area companies with finance teams (FP&A, treasury, credit)
+Home Depot | homedepot, thd | homedepot.com
+Coca-Cola | coca-cola, coke, cocacola | coca-colacompany.com
+Delta Air Lines | delta | delta.com
+UPS | ups | ups.com
+Southern Company | southernco, southerncompany | southerncompany.com
+Georgia Power | southernco | georgiapower.com
+Genuine Parts Company | genpt, genuineparts | genpt.com
+Norfolk Southern | nscorp, norfolksouthern | nscorp.com
+Graphic Packaging | graphicpkg, graphicpackaging | graphicpkg.com
+Mohawk Industries | mohawkind, mohawk | mohawkind.com
+Newell Brands | newellbrands, newell | newellbrands.com
+Carter's | carters | carters.com
+Floor & Decor | flooranddecor | flooranddecor.com
+Rollins | rollins | rollins.com
+Cox Enterprises | coxenterprises, cox | coxenterprises.com
+Cox Automotive | cox | coxautoinc.com
+Chick-fil-A | chickfila, cfa | chick-fil-a.com
+Inspire Brands | inspirebrands, inspire | inspirebrands.com
+Aaron's | aarons | aarons.com
+Gray Media | gray, graytv | gray.tv
+Assurant | assurant | assurant.com
+Primerica | primerica | primerica.com
+Aflac | aflac | aflac.com
+Elevance Health | elevancehealth | elevancehealth.com
+Cigna | cigna | cigna.com
+Centene | centene | centene.com
+UnitedHealth Group | uhg, unitedhealthgroup | unitedhealthgroup.com
+Molina Healthcare | molina, molinahealthcare | molinahealthcare.com
+WellStar Health System | wellstar | wellstar.org
+Piedmont Healthcare | piedmont | piedmont.org
+Emory Healthcare | emory | emoryhealthcare.org
+Cobb EMC | cobbemc | cobbemc.com
+GreenSky | greensky | greensky.com
+Atlanta Gas Light | southernco | atlantagaslight.com
+Intercontinental Hotels Group | ihg | ihgplc.com
+Manheim | cox | manheim.com
+Yamaha Motor | yamaha | yamaha-motor.com
+TTI Floor Care | tti, ttigroup | ttigroup.com
+Caraustar | caraustar | caraustar.com
+GE Vernova | gevernova | gevernova.com
+Honeywell | honeywell | honeywell.com
+Kimberly-Clark | kimberlyclark | kimberly-clark.com
+Mercedes-Benz USA | mbusa | mbusa.com
+Porsche Cars North America | porsche | porsche.com
+NAPA Auto Parts | genpt | napaonline.com
+Papa John's | papajohns | papajohns.com
+Arby's | inspirebrands | arbys.com
+Georgia-Pacific | gp, georgiapacific | gp.com
+WestRock | westrock | westrock.com
+Synovus Financial | synovus | synovus.com
+Aveanna Healthcare | aveanna | aveanna.com
+Brightview | brightview | brightview.com
+PRGX | prgx | prgx.com
+Fleetcor (Corpay) | corpay, fleetcor | corpay.com
+EVO Payments | globalpayments | evopayments.com
+Federal Reserve Bank of Atlanta | frb, frbatlanta | atlantafed.org

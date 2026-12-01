@@ -1,0 +1,40 @@
+# Checks every company's job board each morning and rebuilds the job page.
+# Runs by itself at about 5:20 AM Eastern. To run it right away: Actions tab, "Update jobs", "Run workflow".
+name: Update jobs
+
+on:
+  schedule:
+    - cron: "17 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-jobs
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install --quiet requests==2.32.3 geonamescache==3.0.2
+      - name: Find and filter jobs
+        env:
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+        run: python3 jobtracker.py
+      - name: Save results
+        run: |
+          git config user.name "job-tracker-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A index.html companies.html data
+          git diff --cached --quiet || git commit -m "Jobs for $(TZ=America/New_York date +%Y-%m-%d)"
+          git push

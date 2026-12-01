@@ -1,0 +1,68 @@
+{
+  "home": {"name": "Kennesaw, GA", "latitude": 34.0234, "longitude": -84.6155, "max_miles": 50},
+  "max_years_experience_asked": 2,
+  "forget_after_missing_days": 3,
+  "retry_missing_company_every_days": 7,
+
+  "title_must_match_one_of": [
+    "client (?:service |services |relationship |experience )?associate", "client service", "client services", "client relationship",
+    "registered (?:client )?associate", "registered service associate", "sales assistant",
+    "wealth (?:management )?(?:associate|analyst|assistant|specialist|coordinator|advisor associate)",
+    "private (?:bank|banking|wealth|client)\\w* (?:associate|analyst|assistant|banker)",
+    "(?:relationship|personal|universal|premier|business|private|commercial|small business) banker", "banker",
+    "banking (?:associate|analyst|specialist)", "relationship (?:associate|analyst)", "portfolio (?:associate|analyst|administrator)",
+    "credit (?:analyst|associate|underwriter|officer|review)", "underwrit\\w*", "loan (?:analyst|review|associate|underwriter|officer)",
+    "lending (?:analyst|associate)", "commercial (?:banking |lending |real estate )?(?:analyst|associate)", "treasury (?:management )?(?:analyst|associate)",
+    "investment (?:analyst|associate|banking analyst|operations|research)", "research (?:analyst|associate)", "equity research",
+    "financial analyst", "finance analyst", "fp&a", "fpa analyst", "financial planning", "corporate finance", "valuation (?:analyst|associate)",
+    "real estate (?:analyst|associate|finance)", "acquisitions? (?:analyst|associate)", "asset management (?:analyst|associate)",
+    "capital markets (?:analyst|associate)", "debt (?:analyst|associate)", "originations? (?:analyst|associate)",
+    "fund (?:accounting|accountant|analyst|operations|administrator|associate)", "trust (?:associate|administrator|officer|analyst)",
+    "risk analyst", "credit risk", "market risk", "pricing analyst", "deal analyst", "transaction (?:analyst|associate)",
+    "analyst (?:program|development program|rotational)", "finance (?:associate|development program|rotational|leadership)",
+    "financial solutions advisor", "financial services (?:associate|representative)", "investment specialist",
+    "operations (?:analyst|associate),? (?:wealth|investment|trust|brokerage|lending|loan)", "trade (?:support|operations) (?:analyst|associate)",
+    "performance analyst", "reporting analyst,? (?:investment|fund|portfolio)", "budget analyst", "business valuation"
+  ],
+
+  "title_must_not_contain": [
+    "senior", "sr", "lead", "principal", "director", "vice president", "vp", "avp", "svp", "head", "chief", "manager", "managing",
+    "supervisor", "president", "partner", "executive director", "iii", "iv", "v", "level 3", "level iii",
+    "intern", "internship", "co-op", "summer", "seasonal", "part[- ]time", "temporary", "contract",
+    "teller", "teller banker", "banker teller", "call center", "collections?", "collector",
+    "software", "developer", "engineer\\w*", "data scientist", "cyber", "security", "devops", "cloud", "network", "salesforce", "workday", "sap", "it",
+    "nurse", "physician", "clinical", "pharmacy", "medical", "coding", "claims",
+    "financial advisor", "financial professional", "insurance agent", "agent", "producer", "recruiter", "mortgage loan officer",
+    "loan officer assistant", "sales executive", "account executive", "business development"
+  ],
+
+  "description_must_not_contain": [
+    "commission only", "commission-only", "100% commission", "1099", "straight commission", "life insurance license required",
+    "must obtain (?:your )?life (?:and|&) health"
+  ],
+
+  "big_board_search_words": [
+    "analyst", "associate", "banker", "credit", "client", "underwriter", "wealth", "investment", "finance"
+  ],
+
+  "search_service_queries": [
+    "entry level credit analyst in Atlanta, GA",
+    "client service associate wealth management in Atlanta, GA",
+    "relationship banker in Atlanta, GA",
+    "entry level financial analyst in Atlanta, GA",
+    "investment analyst in Atlanta, GA",
+    "underwriting analyst in Atlanta, GA",
+    "real estate finance analyst in Atlanta, GA",
+    "client associate in Marietta, GA",
+    "credit analyst remote",
+    "real estate credit analyst remote",
+    "junior analyst private credit remote",
+    "equity research associate Atlanta"
+  ],
+  "jsearch_queries_per_day": 6,
+
+  "adzuna_searches": [
+    "credit analyst", "client service associate", "client associate", "relationship banker", "financial analyst",
+    "investment analyst", "underwriting analyst", "wealth management associate", "research analyst finance"
+  ]
+}
