@@ -5,16 +5,16 @@
 # The tracker then tries to find the company's job board by itself.
 #
 # To help it, add hints after a bar, separated by commas, then optionally the company's website after a second bar:
-#   Truist | truist | truist.com
+#   Truist | https://truist.wd1.myworkdayjobs.com/Careers | truist.com
 # A hint can be a short name the company uses on its job board, or a full link to its job board.
 # Lines starting with # are notes and are skipped.
 
 ## Banks and credit unions
-Truist | truist | truist.com
-Regions Bank | regions | regions.com
+Truist | https://truist.wd1.myworkdayjobs.com/Careers | truist.com
+Regions Bank | https://regions.wd5.myworkdayjobs.com/Regions_Careers | regions.com
 Synovus | synovus | synovus.com
 Ameris Bank | ameris, amerisbank | amerisbank.com
-Wells Fargo | wellsfargo, wf | wellsfargojobs.com
+Wells Fargo | https://wf.wd1.myworkdayjobs.com/WellsFargoJobs | wellsfargojobs.com
 Bank of America | bankofamerica, bofa | bankofamerica.com
 JPMorgan Chase | https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001 | jpmorganchase.com
 Citi | citi | citigroup.com
@@ -151,7 +151,7 @@ TransUnion | transunion | transunion.com
 Experian | experian | experian.com
 
 ## Asset managers, private equity, and private credit
-Invesco | invesco, ivz | invesco.com
+Invesco | https://invesco.wd1.myworkdayjobs.com/IVZ, https://invesco.wd1.myworkdayjobs.com/IVZearlycareers | invesco.com
 Earnest Partners | earnestpartners | earnestpartners.com
 Atlanta Capital Management | morganstanley | atlcap.com
 Peachtree Group | peachtreegroup, peachtree | peachtreegroup.com

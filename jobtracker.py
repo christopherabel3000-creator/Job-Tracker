@@ -101,16 +101,17 @@ def name_slugs(name):
     words = re.findall(r"[a-z0-9]+", base)
     drop = {"inc", "llc", "the", "group", "company", "co", "corp", "bank", "financial", "partners", "capital", "management"}
     core = [w for w in words if w not in drop] or words
-    out = ["".join(words), "-".join(words), "".join(core)]
-    if core:
-        out.append(core[0])
-    return out
+    return ["".join(words), "-".join(words), "".join(core)]
 
 
-def similar(a, b):
-    a = set(re.findall(r"[a-z0-9]+", a.lower())) - {"inc", "llc", "the", "group", "company", "bank", "and"}
-    b = set(re.findall(r"[a-z0-9]+", b.lower())) - {"inc", "llc", "the", "group", "company", "bank", "and"}
-    return bool(a & b)
+GENERIC = {"inc", "llc", "the", "group", "company", "co", "corp", "bank", "and", "financial", "partners", "capital", "management", "of"}
+
+
+def similar(board_name, company_name):
+    """True when the board's name contains the company's first two distinctive words."""
+    board = set(re.findall(r"[a-z0-9]+", board_name.lower().replace("&", "and")))
+    words = [w for w in re.findall(r"[a-z0-9]+", re.sub(r"\(.*?\)", "", company_name).lower().replace("&", "and")) if w not in GENERIC]
+    return bool(words) and all(w in board for w in words[:2])
 
 
 # ---------------------------------------------------------------- job board discovery
@@ -157,15 +158,12 @@ def probe_slug(slug, company_name, try_workday=False):
     d = get_json(f"https://boards-api.greenhouse.io/v1/boards/{slug}")
     if d and d.get("name") and similar(d["name"], company_name):
         found.append({"type": "greenhouse", "slug": slug})
-    if len(slug) >= 5:
+    if len(slug) >= 6:
         checks = [
             ("lever", f"https://api.lever.co/v0/postings/{slug}?mode=json&limit=1", lambda d: isinstance(d, list) and d),
             ("ashby", f"https://api.ashbyhq.com/posting-api/job-board/{slug}", lambda d: isinstance(d, dict) and d.get("jobs")),
             ("smartrecruiters", f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=1", lambda d: isinstance(d, dict) and d.get("totalFound", 0) > 0),
-            ("workable", f"https://apply.workable.com/api/v1/widget/accounts/{slug}", lambda d: isinstance(d, dict) and d.get("name") and similar(d["name"], company_name)),
-            ("bamboohr", f"https://{slug}.bamboohr.com/careers/list", lambda d: isinstance(d, dict) and isinstance(d.get("result"), list) and d["result"]),
-            ("recruitee", f"https://{slug}.recruitee.com/api/offers/", lambda d: isinstance(d, dict) and d.get("offers")),
-            ("breezy", f"https://{slug}.breezy.hr/json", lambda d: isinstance(d, list) and d),
+            ("workable", f"https://apply.workable.com/api/v1/widget/accounts/{slug}", lambda d: isinstance(d, dict) and d.get("jobs") and similar(d.get("name", ""), company_name)),
         ]
         for kind, url, good in checks:
             if good(get_json(url)):
@@ -177,7 +175,7 @@ def probe_slug(slug, company_name, try_workday=False):
     return found
 
 
-WORKDAY_HOSTS = ["wd1", "wd5", "wd3", "wd12", "wd2", "wd10", "wd501", "wd103"]
+WORKDAY_HOSTS = ["wd1", "wd5", "wd3", "wd12", "wd501"]
 
 
 def workday_site_works(host, tenant, site):
@@ -192,7 +190,7 @@ def probe_workday(tenant):
             r = HTTP.get(f"https://{host}/", timeout=8, allow_redirects=True)
         except Exception:
             continue
-        if r.status_code >= 400:
+        if r.status_code >= 500:
             continue
         f = feed_from_url(r.url) or feed_from_url(r.text[:200000])
         sites = [f["site"]] if f and f["type"] == "workday" else []
@@ -203,25 +201,43 @@ def probe_workday(tenant):
     return None
 
 
-def scan_careers_pages(domain):
+def scan_careers_pages(company):
+    domain = company["domain"]
     feeds = []
     if not domain:
         return feeds
     bare = domain.replace("www.", "")
-    for url in [f"https://www.{bare}/careers", f"https://{bare}/careers", f"https://careers.{bare}/", f"https://jobs.{bare}/", f"https://www.{bare}/about/careers", f"https://www.{bare}/"]:
+    pages = [f"https://careers.{bare}/us/en/search-results?keywords=analyst", f"https://www.{bare}/careers", f"https://{bare}/careers",
+             f"https://careers.{bare}/", f"https://jobs.{bare}/", f"https://www.{bare}/about/careers", f"https://www.{bare}/"]
+    for url in pages:
         try:
             r = HTTP.get(url, timeout=TIMEOUT, allow_redirects=True)
         except Exception:
             continue
         if r.status_code != 200:
             continue
-        for candidate in [r.url] + re.findall(r"https?://[^\s\"'<>]+", r.text[:600000]):
+        text = r.text[:800000]
+        for candidate in [r.url] + re.findall(r"https?:(?://|\\/\\/)[^\s\"'<>]+", text):
             f = feed_from_url(candidate.replace("\\/", "/"))
-            if f and f not in feeds:
+            if f and f not in feeds and belongs(f, company):
                 feeds.append(f)
+        if not feeds and "eagerLoadRefineSearch" in text:
+            m = re.match(r"(https://[^/]+(?:/[a-z]{2}/[a-z]{2})?)", r.url)
+            if m:
+                feeds.append({"type": "phenom", "base": m.group(1)})
         if feeds:
             break
     return feeds
+
+
+def belongs(feed, company):
+    """A link on a company's site can point at another company's board (a partner, a subsidiary). Keep only likely matches."""
+    key = feed.get("slug") or feed.get("tenant") or ""
+    if feed["type"] in ("oracle", "phenom"):
+        return True
+    key = re.sub(r"[^a-z0-9]", "", key.lower())
+    names = [re.sub(r"[^a-z0-9]", "", x.lower()) for x in company["hints"] + name_slugs(company["name"]) + [company["domain"].split(".")[0]]]
+    return any(n and (n[:5] in key or key[:5] in n) for n in names if len(n) >= 3)
 
 
 def verify(feed):
@@ -231,6 +247,8 @@ def verify(feed):
         return workday_site_works(feed["host"], feed["tenant"], feed["site"])
     if t == "oracle":
         return oracle_fetch(feed, ["analyst"], limit=1) is not None
+    if t == "phenom":
+        return phenom_page(feed, "analyst", 0) is not None
     return fetch_feed(feed) is not None
 
 
@@ -253,7 +271,7 @@ def discover(company):
             if feeds:
                 break
     if not feeds:
-        feeds += [f for f in scan_careers_pages(company["domain"]) if verify(f)]
+        feeds += [f for f in scan_careers_pages(company) if verify(f)]
     if not feeds and hint_slugs and time.time() < DEADLINE:
         feeds += probe_slug(hint_slugs[0], company["name"], try_workday=True)
     if not feeds:
@@ -310,6 +328,8 @@ def feed_label(f):
         return f"Workday ({f['host']}/{f['site']})"
     if t == "oracle":
         return f"Oracle ({f['host']} {f['site']})"
+    if t == "phenom":
+        return f"Career site ({f['base']})"
     return f"{t.capitalize()} ({f['slug']})"
 
 
@@ -408,6 +428,8 @@ def fetch_feed(feed):
             return workday_fetch(feed)
         if t == "oracle":
             return oracle_fetch(feed, SETTINGS["big_board_search_words"])
+        if t == "phenom":
+            return phenom_fetch(feed)
     except Exception as e:  # one bad board should never stop the run
         log(f"  error reading {feed_label(feed)}: {e}")
         return None
@@ -446,6 +468,44 @@ def workday_fetch(feed):
     with cf.ThreadPoolExecutor(6) as pool:
         out = list(pool.map(detail, candidates))
     return out
+
+
+def phenom_page(feed, word, start):
+    try:
+        r = HTTP.get(f"{feed['base']}/search-results", params={"keywords": word, "from": start, "s": 1}, timeout=TIMEOUT)
+    except Exception:
+        return None
+    if r.status_code != 200:
+        return None
+    i = r.text.find('"eagerLoadRefineSearch"')
+    if i < 0:
+        return None
+    try:
+        data, _ = json.JSONDecoder().raw_decode(r.text, r.text.index("{", i))
+    except Exception:
+        return None
+    return data
+
+
+def phenom_fetch(feed):
+    out, answered = {}, False
+    for word in SETTINGS["big_board_search_words"]:
+        for start in range(0, 150, 10):
+            d = phenom_page(feed, word, start)
+            if d is None:
+                break
+            answered = True
+            jobs = (d.get("data") or {}).get("jobs") or []
+            for j in jobs:
+                if not title_ok(j.get("title", ""))[0]:
+                    continue
+                locs = j.get("multi_location") or [", ".join(x for x in [j.get("city"), j.get("state")] if x)]
+                url = j.get("applyUrl") or f"{feed['base']}/job/{j.get('jobId')}"
+                out[j.get("jobId") or url] = job(j.get("title"), " / ".join(locs), url, (j.get("postedDate") or "")[:10],
+                                                 j.get("descriptionTeaser", ""), "remote" in (j.get("workplaceType") or "").lower())
+            if len(jobs) < 10 or start + 10 >= d.get("totalHits", 0):
+                break
+    return list(out.values()) if answered else None
 
 
 def oracle_fetch(feed, words, limit=200):
@@ -515,25 +575,6 @@ def aggregator_jobs():
                     out.append(item)
                     n += 1
         log(f"Adzuna: {n} jobs")
-    # The Muse needs no key.
-    n = 0
-    for page in range(0, 6):
-        d = get_json("https://www.themuse.com/api/public/jobs", params=[("location", "Atlanta, GA"), ("location", "Flexible / Remote"),
-                                                                        ("level", "Entry Level"), ("level", "Mid Level"), ("page", page)])
-        if not d:
-            break
-        for j in d.get("results", []):
-            locs = [l.get("name", "") for l in j.get("locations", [])]
-            item = job(strip_html(j.get("name")), " / ".join(locs), (j.get("refs") or {}).get("landing_page"),
-                       (j.get("publication_date") or "")[:10], strip_html(j.get("contents", "")),
-                       any("remote" in l.lower() for l in locs))
-            item["company"] = (j.get("company") or {}).get("name") or "Unknown company"
-            item["via"] = "The Muse"
-            out.append(item)
-            n += 1
-        if page + 1 >= d.get("page_count", 0):
-            break
-    log(f"The Muse: {n} jobs")
     return out
 
 

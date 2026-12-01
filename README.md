@@ -20,4 +20,3 @@ Many small firms post only on job sites. Two free services can add those jobs to
 - JSearch (on RapidAPI): secret `RAPIDAPI_KEY`. Pulls listings from Google's job search and prefers links to the company's own site.
 - Adzuna: secrets `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`.
 
-The Muse is also checked and needs no key.
