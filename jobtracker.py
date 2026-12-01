@@ -626,7 +626,7 @@ def aggregator_jobs():
         for q in todays:
             try:
                 r = HTTP.get("https://jsearch.p.rapidapi.com/search-v2", timeout=30,
-                             params={"query": q, "num_pages": "1", "date_posted": "week", "country": "us"},
+                             params={"query": q, "num_pages": "1", "date_posted": "week", "country": "us", "exclude_job_publishers": "BeBee,Jooble,Lensa,Talent.com,Jobright"},
                              headers={"X-RapidAPI-Key": key, "X-RapidAPI-Host": "jsearch.p.rapidapi.com"})
                 data = r.json().get("data", []) if r.status_code == 200 else []
                 if isinstance(data, dict):  # newer JSearch versions put the list under data.jobs
