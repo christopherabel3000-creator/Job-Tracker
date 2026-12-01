@@ -1,12 +1,12 @@
 # Checks every company's job board each morning and rebuilds the job page.
-# Runs by itself at about 10:07 AM Eastern, all year. GitHub schedules only use UTC time, so it is set for both
-# 14:07 and 15:07 UTC, and the "Check the time" step lets only the one that lands at 10 AM Eastern go ahead
+# Runs by itself at about 9:33 AM Eastern, all year. GitHub schedules only use UTC time, so it is set for both
+# 13:33 and 14:33 UTC, and the "Check the time" step lets only the one that lands in the 9 AM hour Eastern go ahead
 # (that handles daylight saving time). To run it right away: Actions tab, "Update jobs", "Run workflow".
 name: Update jobs
 
 on:
   schedule:
-    - cron: "7 14,15 * * *"
+    - cron: "33 13,14 * * *"
   workflow_dispatch:
 
 permissions:
@@ -24,10 +24,10 @@ jobs:
       - name: Check the time
         id: when
         run: |
-          if [ "${{ github.event_name }}" != "schedule" ] || [ "$(TZ=America/New_York date +%H)" = "10" ]; then
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$(TZ=America/New_York date +%H)" = "09" ]; then
             echo "go=yes" >> "$GITHUB_OUTPUT"
           else
-            echo "Not 10 AM Eastern right now; the other scheduled run handles today."
+            echo "Not 9 AM Eastern right now; the other scheduled run handles today."
             echo "go=no" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@v4

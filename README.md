@@ -6,7 +6,7 @@ Live page: https://christopherabel3000-creator.github.io/Job-Tracker/
 
 ## How it works
 
-Every morning at about 10 AM Eastern, GitHub runs `jobtracker.py`. It reads each company's job board, keeps jobs that fit the filters, and rebuilds the page. Jobs found that morning are listed under "New today". A job that disappears from its company's board for three days is dropped.
+Every morning at about 9:30 AM Eastern (ready by about 10), GitHub runs `jobtracker.py`. It reads each company's job board, keeps jobs that fit the filters, and rebuilds the page. Jobs found that morning are listed under "New today". A job that disappears from its company's board for three days is dropped.
 
 ## Changing what it looks for
 
