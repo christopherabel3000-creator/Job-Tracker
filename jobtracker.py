@@ -61,7 +61,8 @@ BAD = {}
 
 def _request(method, url, **kw):
     slow = any(h in url for h in SLOW_HOSTS)
-    for attempt in range(4 if slow else 1):
+    tries = 5 if slow else 1
+    for attempt in range(tries):
         try:
             if slow:
                 with SLOW_GATE:
@@ -72,12 +73,19 @@ def _request(method, url, **kw):
         except Exception as e:
             if not slow:
                 return None
-            if attempt == 3:
+            if attempt == tries - 1:
                 log(f"  {url.split('/')[2]} failed: {type(e).__name__}")
             time.sleep(2 * (attempt + 1))
             continue
         if r.status_code in (429, 503) and slow:
-            time.sleep(3 * (attempt + 1))
+            if attempt == tries - 1:
+                log(f"  {url.split('/')[2]} kept saying 'too many requests'")
+                return r
+            try:
+                wait = min(float(r.headers.get("Retry-After", 0)), 20)
+            except ValueError:
+                wait = 0
+            time.sleep(max(wait, 4 * (attempt + 1)))
             continue
         if slow and r.status_code != 200:
             host = url.split("/")[2]
@@ -470,27 +478,51 @@ def fetch_feed(feed):
     return None
 
 
+def workday_local_facets(base):
+    """Ask the board which location filters it has, and keep the ones near home or remote."""
+    d = post_json(base + "/jobs", {"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""})
+    if d is None:
+        return None
+    picks = {}
+    def walk(facets):
+        for f in facets or []:
+            param = f.get("facetParameter", "")
+            for v in f.get("values", []) or []:
+                if v.get("values"):
+                    walk([v])
+                elif v.get("id") and "location" in param.lower() or (v.get("id") and "remote" in param.lower()):
+                    desc = v.get("descriptor", "")
+                    if place_verdict(desc, False)[0]:
+                        picks.setdefault(param, []).append(v["id"])
+    walk(d.get("facets"))
+    return picks
+
+
 def workday_fetch(feed):
     base = f"https://{feed['host']}/wday/cxs/{feed['tenant']}/{feed['site']}"
+    picks = workday_local_facets(base)
+    if picks is None:
+        return None
     seen, raw = set(), []
-    answered = False
-    for word in SETTINGS["big_board_search_words"]:
-        for offset in range(0, 200, 20):
-            d = post_json(base + "/jobs", {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": word})
+    def collect(body):
+        for offset in range(0, 1000, 20):
+            d = post_json(base + "/jobs", dict(body, limit=20, offset=offset))
             if d is None:
                 break
-            answered = True
             posts = d.get("jobPostings", [])
             for p in posts:
                 path = p.get("externalPath")
                 if path and path not in seen:
                     seen.add(path)
                     raw.append(p)
-            if len(posts) < 20:
+            if len(posts) < 20 or offset + 20 >= d.get("total", 0):
                 break
-    if not answered:
-        return None
-    out = []
+    if picks:
+        for param, ids in picks.items():
+            collect({"appliedFacets": {param: ids}, "searchText": ""})
+    else:
+        for word in SETTINGS["big_board_search_words"]:
+            collect({"appliedFacets": {}, "searchText": word})
     candidates = [p for p in raw if title_ok(p.get("title", ""))[0]]
     def detail(p):
         d = get_json(base + p["externalPath"], headers={"Accept": "application/json"})
@@ -499,9 +531,8 @@ def workday_fetch(feed):
         url = info.get("externalUrl") or f"https://{feed['host']}/en-US/{feed['site']}{p['externalPath']}"
         return job(p.get("title"), " / ".join(l for l in locs if l), url, info.get("startDate", ""), strip_html(info.get("jobDescription", "")),
                    (info.get("remoteType") or "").lower().startswith("remote"))
-    with cf.ThreadPoolExecutor(6) as pool:
-        out = list(pool.map(detail, candidates))
-    return out
+    with cf.ThreadPoolExecutor(3) as pool:
+        return list(pool.map(detail, candidates))
 
 
 def phenom_page(feed, word, start):
@@ -629,6 +660,10 @@ for c in _gc.get_cities().values():
         key = (c["admin1code"], nm)
         if key not in CITIES or c["population"] > CITIES[key][2]:
             CITIES[key] = (c["latitude"], c["longitude"], c["population"])
+BIGGEST = {}
+for (st, nm), (_, _, pop) in CITIES.items():
+    if nm not in BIGGEST or pop > CITIES[(BIGGEST[nm], nm)][2]:
+        BIGGEST[nm] = st
 HOME = (SETTINGS["home"]["latitude"], SETTINGS["home"]["longitude"])
 MAX_MILES = SETTINGS["home"]["max_miles"]
 NEAR_GA = {name for (st, name), (la, lo, _) in CITIES.items() if st == "GA"}
@@ -666,6 +701,8 @@ def place_verdict(location, remote_flag):
         hit = find_city(part, states) if states else None
         if not hit and not states and not FOREIGN.search(part):
             hit = find_city(part, ["GA"]) if any(w in NEAR_GA for w in re.findall(r"[a-z]+", low) if len(w) > 4) else None
+            if hit and BIGGEST.get(hit[1]) != "GA":
+                hit = None  # "Dallas" alone means Dallas, Texas, not Dallas, Georgia
         if hit:
             st, nm, (la, lo, _) = hit
             d = miles(HOME, (la, lo))
