@@ -144,7 +144,8 @@
     "financial services representative",
     "investment banking associate",
     "lateral",
-    "experienced"
+    "experienced",
+    "\\d\\d hours"
   ],
   "description_must_not_contain": [
     "commission only",
