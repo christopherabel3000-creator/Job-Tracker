@@ -3,6 +3,7 @@
   "max_years_experience_asked": 2,
   "forget_after_missing_days": 3,
   "retry_missing_company_every_days": 7,
+  "search_minutes_per_run": 20,
 
   "title_must_match_one_of": [
     "client (?:service |services |relationship |experience )?associate", "client service", "client services", "client relationship",

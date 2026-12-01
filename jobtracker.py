@@ -31,7 +31,7 @@ TZ = ZoneInfo("America/New_York")
 NOW = dt.datetime.now(TZ)
 TODAY = NOW.date().isoformat()
 UA = {"User-Agent": "Mozilla/5.0 (personal job tracker; github.com/christopherabel3000-creator/Job-Tracker)"}
-TIMEOUT = 12
+TIMEOUT = 10
 LOG = []
 
 
@@ -151,35 +151,26 @@ def feed_from_url(url):
     return None
 
 
-def probe_slug(slug, company_name):
+def probe_slug(slug, company_name, try_workday=False):
     """Try the job board systems that have a public listing at a predictable address."""
     found = []
     d = get_json(f"https://boards-api.greenhouse.io/v1/boards/{slug}")
     if d and d.get("name") and similar(d["name"], company_name):
         found.append({"type": "greenhouse", "slug": slug})
     if len(slug) >= 5:
-        d = get_json(f"https://api.lever.co/v0/postings/{slug}?mode=json&limit=1")
-        if isinstance(d, list) and d:
-            found.append({"type": "lever", "slug": slug})
-        d = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{slug}")
-        if d and d.get("jobs"):
-            found.append({"type": "ashby", "slug": slug})
-        d = get_json(f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=1")
-        if d and d.get("totalFound", 0) > 0:
-            found.append({"type": "smartrecruiters", "slug": slug})
-        d = get_json(f"https://apply.workable.com/api/v1/widget/accounts/{slug}")
-        if d and d.get("name") and similar(d["name"], company_name):
-            found.append({"type": "workable", "slug": slug})
-        d = get_json(f"https://{slug}.bamboohr.com/careers/list")
-        if d and isinstance(d.get("result"), list):
-            found.append({"type": "bamboohr", "slug": slug})
-        d = get_json(f"https://{slug}.recruitee.com/api/offers/")
-        if d and d.get("offers"):
-            found.append({"type": "recruitee", "slug": slug})
-        d = get_json(f"https://{slug}.breezy.hr/json")
-        if isinstance(d, list) and d:
-            found.append({"type": "breezy", "slug": slug})
-    if len(slug) >= 4 and "-" not in slug:
+        checks = [
+            ("lever", f"https://api.lever.co/v0/postings/{slug}?mode=json&limit=1", lambda d: isinstance(d, list) and d),
+            ("ashby", f"https://api.ashbyhq.com/posting-api/job-board/{slug}", lambda d: isinstance(d, dict) and d.get("jobs")),
+            ("smartrecruiters", f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=1", lambda d: isinstance(d, dict) and d.get("totalFound", 0) > 0),
+            ("workable", f"https://apply.workable.com/api/v1/widget/accounts/{slug}", lambda d: isinstance(d, dict) and d.get("name") and similar(d["name"], company_name)),
+            ("bamboohr", f"https://{slug}.bamboohr.com/careers/list", lambda d: isinstance(d, dict) and isinstance(d.get("result"), list) and d["result"]),
+            ("recruitee", f"https://{slug}.recruitee.com/api/offers/", lambda d: isinstance(d, dict) and d.get("offers")),
+            ("breezy", f"https://{slug}.breezy.hr/json", lambda d: isinstance(d, list) and d),
+        ]
+        for kind, url, good in checks:
+            if good(get_json(url)):
+                found.append({"type": kind, "slug": slug})
+    if try_workday and not found and len(slug) >= 4 and "-" not in slug:
         wd = probe_workday(slug)
         if wd:
             found.append(wd)
@@ -198,16 +189,14 @@ def probe_workday(tenant):
     for wd in WORKDAY_HOSTS:
         host = f"{tenant}.{wd}.myworkdayjobs.com"
         try:
-            r = HTTP.get(f"https://{host}/", timeout=TIMEOUT, allow_redirects=True)
+            r = HTTP.get(f"https://{host}/", timeout=8, allow_redirects=True)
         except Exception:
             continue
-        if r.status_code >= 500 or r.status_code == 404:
+        if r.status_code >= 400:
             continue
-        f = feed_from_url(r.url)
-        sites = []
-        if f and f["type"] == "workday":
-            sites.append(f["site"])
-        sites += ["External", "Careers", "careers", "External_Careers", tenant, tenant.capitalize() + "Careers", tenant + "_careers", "en-US"]
+        f = feed_from_url(r.url) or feed_from_url(r.text[:200000])
+        sites = [f["site"]] if f and f["type"] == "workday" else []
+        sites += ["External", "Careers", tenant.capitalize() + "Careers"]
         for site in dict.fromkeys(sites):
             if workday_site_works(host, tenant, site):
                 return {"type": "workday", "host": host, "tenant": tenant, "site": site}
@@ -245,18 +234,30 @@ def verify(feed):
     return fetch_feed(feed) is not None
 
 
+DEADLINE = time.time() + SETTINGS.get("search_minutes_per_run", 20) * 60
+
+
 def discover(company):
+    if time.time() > DEADLINE:
+        return None  # out of time; try this company on the next run
     feeds = []
     for h in company["hints"]:
         if h.startswith("http"):
             f = feed_from_url(h)
             if f and verify(f):
                 feeds.append(f)
+    hint_slugs = [h for h in company["hints"] if not h.startswith("http") and len(h) >= 3]
+    if not feeds:
+        for slug in hint_slugs:
+            feeds += probe_slug(slug, company["name"])
+            if feeds:
+                break
     if not feeds:
         feeds += [f for f in scan_careers_pages(company["domain"]) if verify(f)]
+    if not feeds and hint_slugs and time.time() < DEADLINE:
+        feeds += probe_slug(hint_slugs[0], company["name"], try_workday=True)
     if not feeds:
-        slugs = [h for h in company["hints"] if not h.startswith("http")] + name_slugs(company["name"])
-        for slug in dict.fromkeys(s for s in slugs if len(s) >= 3):
+        for slug in dict.fromkeys(s for s in name_slugs(company["name"]) if len(s) >= 3 and s not in hint_slugs):
             feeds += probe_slug(slug, company["name"])
             if feeds:
                 break
@@ -280,10 +281,23 @@ def update_sources(companies):
                 continue
         todo.append(c)
     log(f"Looking for job boards for {len(todo)} companies")
-    with cf.ThreadPoolExecutor(24) as pool:
-        for c, feeds in zip(todo, pool.map(discover, todo)):
+    left = 0
+    with cf.ThreadPoolExecutor(32) as pool:
+        futures = {pool.submit(discover, c): c for c in todo}
+        for fut in cf.as_completed(futures):
+            c = futures[fut]
+            try:
+                feeds = fut.result()
+            except Exception as e:
+                log(f"  {c['name']}: search error {e}")
+                continue
+            if feeds is None:
+                left += 1
+                continue
             sources[c["name"]] = {"feeds": feeds, "checked": TODAY, "hint_key": "|".join(c["hints"]) + "|" + c["domain"], "failures": 0}
             log(f"  {c['name']}: {', '.join(feed_label(f) for f in feeds) or 'no public job board found'}")
+    if left:
+        log(f"  Out of search time; {left} companies will be searched on the next run")
     names = {c["name"] for c in companies}
     sources = {k: v for k, v in sources.items() if k in names}
     path.write_text(json.dumps(sources, indent=1, sort_keys=True))
