@@ -625,10 +625,12 @@ def aggregator_jobs():
         todays = [queries[(start + i) % len(queries)] for i in range(min(per_day, len(queries)))]
         for q in todays:
             try:
-                r = HTTP.get("https://jsearch.p.rapidapi.com/search", timeout=30,
-                             params={"query": q, "page": "1", "num_pages": "1", "date_posted": "week", "country": "us"},
+                r = HTTP.get("https://jsearch.p.rapidapi.com/search-v2", timeout=30,
+                             params={"query": q, "num_pages": "1", "date_posted": "week", "country": "us"},
                              headers={"X-RapidAPI-Key": key, "X-RapidAPI-Host": "jsearch.p.rapidapi.com"})
                 data = r.json().get("data", []) if r.status_code == 200 else []
+                if isinstance(data, dict):  # newer JSearch versions put the list under data.jobs
+                    data = data.get("jobs", [])
                 if r.status_code != 200:
                     log(f"  JSearch answered {r.status_code} for '{q}'")
             except Exception as e:
@@ -637,7 +639,7 @@ def aggregator_jobs():
             for j in data:
                 direct = [o for o in (j.get("apply_options") or []) if o.get("is_direct")]
                 url = direct[0]["apply_link"] if direct else j.get("job_apply_link")
-                where = ", ".join(x for x in [j.get("job_city"), j.get("job_state")] if x)
+                where = j.get("job_location") or ", ".join(x for x in [j.get("job_city"), j.get("job_state")] if x)
                 item = job(j.get("job_title"), where, url, (j.get("job_posted_at_datetime_utc") or "")[:10],
                            j.get("job_description", ""), j.get("job_is_remote"))
                 item["company"] = j.get("employer_name") or "Unknown company"
