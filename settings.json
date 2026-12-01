@@ -64,7 +64,11 @@
     "performance analyst",
     "reporting analyst,? (?:investment|fund|portfolio)",
     "budget analyst",
-    "business valuation"
+    "business valuation",
+    "cre (?:analyst|underwriter|associate)",
+    "corporate banking (?:analyst|associate)",
+    "associate banker",
+    "banking (?:development|analyst) program"
   ],
   "title_must_not_contain": [
     "senior",
@@ -175,7 +179,7 @@
     "junior analyst private credit remote",
     "equity research associate Atlanta"
   ],
-  "jsearch_queries_per_day": 6,
+  "jsearch_queries_per_day": 3,
   "adzuna_searches": [
     "credit analyst",
     "client service associate",
