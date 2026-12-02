@@ -328,11 +328,15 @@ def discover(company):
         return None  # out of time; try this company on the next run
     feeds = []
     for h in company["hints"]:
-        if h.startswith("http"):
+        if h.startswith("phenom:"):
+            f = {"type": "phenom", "base": h[len("phenom:"):].rstrip("/")}
+            if verify(f):
+                feeds.append(f)
+        elif h.startswith("http"):
             f = feed_from_url(h)
             if f and verify(f):
                 feeds.append(f)
-    hint_slugs = [h for h in company["hints"] if not h.startswith("http") and len(h) >= 3]
+    hint_slugs = [h for h in company["hints"] if not h.startswith(("http", "phenom:")) and len(h) >= 3]
     if not feeds:
         for slug in hint_slugs:
             feeds += probe_slug(slug, company["name"])
@@ -603,9 +607,10 @@ def phenom_page(feed, word, start):
 
 def phenom_fetch(feed):
     out, answered = {}, False
-    for word in SETTINGS["big_board_search_words"]:
-        for start in range(0, 150, 10):
+    for word in SETTINGS.get("career_site_search_words", ["Georgia"]):
+        for start in range(0, 600, 10):
             d = phenom_page(feed, word, start)
+            time.sleep(1)  # be gentle with the company's site
             if d is None:
                 break
             answered = True
@@ -617,7 +622,7 @@ def phenom_fetch(feed):
                 url = j.get("applyUrl") or f"{feed['base']}/job/{j.get('jobId')}"
                 out[j.get("jobId") or url] = job(j.get("title"), " / ".join(locs), url, (j.get("postedDate") or "")[:10],
                                                  j.get("descriptionTeaser", ""), "remote" in (j.get("workplaceType") or "").lower())
-            if len(jobs) < 10 or start + 10 >= d.get("totalHits", 0):
+            if len(jobs) < 10 or start + 10 >= (d.get("totalHits") or 0):
                 break
     return list(out.values()) if answered else None
 

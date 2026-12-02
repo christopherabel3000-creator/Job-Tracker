@@ -5,13 +5,14 @@
 # The tracker then tries to find the company's job board by itself.
 #
 # To help it, add hints after a bar, separated by commas, then optionally the company's website after a second bar:
-#   Truist | https://truist.wd1.myworkdayjobs.com/Careers | truist.com
+#   Truist | phenom:https://careers.truist.com/us/en | truist.com
 # A hint can be a short name the company uses on its job board, or a full link to its job board.
+# For banks with their own career site (like Truist), phenom:<site address> reads that site instead.
 # Lines starting with # are notes and are skipped.
 
 ## Banks and credit unions
-Truist | https://truist.wd1.myworkdayjobs.com/Careers | truist.com
-Regions Bank | https://regions.wd5.myworkdayjobs.com/Regions_Careers | regions.com
+Truist | phenom:https://careers.truist.com/us/en | truist.com
+Regions Bank | phenom:https://careers.regions.com/us/en | regions.com
 Synovus | synovus | synovus.com
 Ameris Bank | ameris, amerisbank | amerisbank.com
 Wells Fargo | https://wf.wd1.myworkdayjobs.com/WellsFargoJobs | wellsfargojobs.com
@@ -111,7 +112,7 @@ Hightower Advisors | hightower, hightoweradvisors | hightoweradvisors.com
 Savant Wealth Management | savantwealth | savantwealth.com
 Captrust Advisors | captrust | captrust.com
 Brown Advisory | brownadvisory | brownadvisory.com
-Truist Wealth | truist | truist.com
+Truist Wealth | phenom:https://careers.truist.com/us/en | truist.com
 Equitable | equitable | equitable.com
 Principal Financial Group | principal | principal.com
 Lincoln Financial | lincolnfinancial, lfg | lincolnfinancial.com
@@ -123,7 +124,7 @@ Empower | empower | empower.com
 Voya Financial | voya | voya.com
 
 ## Investment banks and research
-Truist Securities | truist | truistsecurities.com
+Truist Securities | phenom:https://careers.truist.com/us/en | truistsecurities.com
 Stephens | stephens, stephensinc | stephens.com
 Piper Sandler | pipersandler | pipersandler.com
 KeyBanc Capital Markets | keybank | key.com
