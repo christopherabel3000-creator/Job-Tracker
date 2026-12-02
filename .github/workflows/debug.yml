@@ -1,0 +1,40 @@
+name: Debug
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q requests
+          python3 - <<'PY'
+          import requests, json, concurrent.futures as cf
+          s=requests.Session(); s.headers["User-Agent"]="Mozilla/5.0 (personal job tracker)"
+          src=json.load(open("data/sources.json"))
+          comps=[]
+          for line in open("companies.txt"):
+              line=line.strip()
+              if not line or line.startswith("#"): continue
+              p=[x.strip() for x in line.split("|")]
+              name=p[0]; dom=p[2] if len(p)>2 else ""
+              feeds=src.get(name,{}).get("feeds",[])
+              if dom and (not feeds or all(f["type"]=="workday" for f in feeds)):
+                  comps.append((name,dom.replace("www.","")))
+          extra=[("Wells Fargo","wellsfargojobs.com"),("Charles Schwab","schwabjobs.com"),("Bank of America","careers.bankofamerica.com"),("Invesco","careers.invesco.com"),("Fidelity Investments","jobs.fidelity.com"),("Citi","jobs.citi.com"),("Prudential","jobs.prudential.com")]
+          def test(item):
+              name,dom=item
+              bases=[f"https://careers.{dom}/us/en",f"https://jobs.{dom}/us/en",f"https://www.{dom}/us/en",f"https://{dom}/us/en",f"https://{dom}/en"] if not dom.startswith(("careers.","jobs.")) else [f"https://{dom}/us/en",f"https://{dom}/en"]
+              for b in bases:
+                  try:
+                      r=s.get(b+"/search-results",params={"keywords":"Georgia"},timeout=15)
+                      t=r.text; i=t.find('"eagerLoadRefineSearch"')
+                      if r.status_code==200 and i>0:
+                          d,_=json.JSONDecoder().raw_decode(t,t.index("{",i))
+                          return (name,b,d.get("totalHits"))
+                  except Exception: pass
+              return None
+          with cf.ThreadPoolExecutor(8) as pool:
+              for res in pool.map(test, comps+extra):
+                  if res: print("FOUND",*res)
+          print("TESTED",len(comps+extra))
+          PY
