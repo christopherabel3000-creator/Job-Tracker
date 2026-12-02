@@ -1,0 +1,26 @@
+name: Debug
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          pip install -q requests
+          python3 - <<'PY'
+          import requests, re, json
+          s=requests.Session(); s.headers["User-Agent"]="Mozilla/5.0 (personal job tracker)"
+          def ph(base,q):
+              r=s.get(base+"/search-results",params=q,timeout=20)
+              t=r.text; i=t.find('"eagerLoadRefineSearch"')
+              if i<0: return (r.status_code,"no data")
+              d,_=json.JSONDecoder().raw_decode(t,t.index("{",i))
+              jobs=d.get("data",{}).get("jobs",[])
+              return (r.status_code,d.get("totalHits"),[ (j.get("title"),j.get("city")) for j in jobs[:5]])
+          for base in ["https://careers.truist.com/us/en","https://careers.regions.com/us/en","https://careers.synovus.com/us/en"]:
+              for q in [{"keywords":"banker"},{"keywords":"banker","location":"Atlanta, Georgia"},{"keywords":"banker","location":"Atlanta"},{"keywords":"analyst","location":"Atlanta, Georgia, United States"}]:
+                  try: print("PH",base,q,ph(base,q))
+                  except Exception as e: print("PH",base,q,"ERR",e)
+          for host,ten,site in [("truist.wd1.myworkdayjobs.com","truist","Careers"),("regions.wd5.myworkdayjobs.com","regions","Regions_Careers")]:
+              r=s.post(f"https://{host}/wday/cxs/{ten}/{site}/jobs",json={"appliedFacets":{},"limit":1,"offset":0,"searchText":""},headers={"Accept":"application/json","Content-Type":"application/json"},timeout=20)
+              print("WD",host,r.status_code,r.text[:120])
+          PY
