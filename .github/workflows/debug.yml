@@ -8,8 +8,8 @@ jobs:
       - run: |
           pip install -q requests
           python3 - <<'PY'
-          import requests, json, concurrent.futures as cf
-          s=requests.Session(); s.headers["User-Agent"]="Mozilla/5.0 (personal job tracker)"
+          import requests, json, re, collections, concurrent.futures as cf
+          s=requests.Session(); s.headers["User-Agent"]="Mozilla/5.0 (Windows NT 10.0; Win64; x64) personal job tracker"
           src=json.load(open("data/sources.json"))
           comps=[]
           for line in open("companies.txt"):
@@ -20,21 +20,25 @@ jobs:
               feeds=src.get(name,{}).get("feeds",[])
               if dom and (not feeds or all(f["type"]=="workday" for f in feeds)):
                   comps.append((name,dom.replace("www.","")))
-          extra=[("Wells Fargo","wellsfargojobs.com"),("Charles Schwab","schwabjobs.com"),("Bank of America","careers.bankofamerica.com"),("Invesco","careers.invesco.com"),("Fidelity Investments","jobs.fidelity.com"),("Citi","jobs.citi.com"),("Prudential","jobs.prudential.com")]
+          FP={"eightfold":r"eightfold\.ai","icims":r"icims\.com","radancy":r"radancy|tbcdn\.talentbrew|/search-jobs","successfactors":r"successfactors|sapsf|jobs\.sap\.com|rmk-map","taleo":r"taleo\.net","oracle":r"oraclecloud\.com","avature":r"avature\.net","ukg":r"ultipro\.com|ukg\.net","adp":r"adp\.com/","paylocity":r"paylocity\.com","dayforce":r"dayforcehcm\.com","jobvite":r"jobvite\.com","workday":r"myworkday(?:jobs|site)\.com","greenhouse":r"greenhouse\.io","lever":r"lever\.co","phenom":r"phenompeople|phApp"}
           def test(item):
               name,dom=item
-              bases=[f"https://careers.{dom}/us/en",f"https://jobs.{dom}/us/en",f"https://www.{dom}/us/en",f"https://{dom}/us/en",f"https://{dom}/en"] if not dom.startswith(("careers.","jobs.")) else [f"https://{dom}/us/en",f"https://{dom}/en"]
-              for b in bases:
+              found=set(); seen_urls=[]
+              for u in [f"https://www.{dom}/careers",f"https://careers.{dom}/",f"https://jobs.{dom}/",f"https://{dom}/careers",f"https://www.{dom}/"]:
                   try:
-                      r=s.get(b+"/search-results",params={"keywords":"Georgia"},timeout=15)
-                      t=r.text; i=t.find('"eagerLoadRefineSearch"')
-                      if r.status_code==200 and i>0:
-                          d,_=json.JSONDecoder().raw_decode(t,t.index("{",i))
-                          return (name,b,d.get("totalHits"))
-                  except Exception: pass
-              return None
-          with cf.ThreadPoolExecutor(8) as pool:
-              for res in pool.map(test, comps+extra):
-                  if res: print("FOUND",*res)
-          print("TESTED",len(comps+extra))
+                      r=s.get(u,timeout=12,allow_redirects=True)
+                  except Exception: continue
+                  if r.status_code!=200: continue
+                  t=r.url+" "+r.text[:600000]
+                  for k,pat in FP.items():
+                      if re.search(pat,t,re.I): found.add(k)
+                  seen_urls.append(r.url)
+                  if found - {"workday"}: break
+              return name, sorted(found), seen_urls[:1]
+          cnt=collections.Counter()
+          with cf.ThreadPoolExecutor(10) as pool:
+              for name,found,urls in pool.map(test, comps):
+                  for f in found: cnt[f]+=1
+                  print("FP",name,"|",",".join(found) or "-","|",urls[0] if urls else "")
+          print("COUNT",dict(cnt))
           PY
