@@ -4,41 +4,37 @@ jobs:
   d:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
       - run: |
           pip install -q requests
           python3 - <<'PY'
-          import requests, json, re, collections, concurrent.futures as cf
+          import requests, json, re
           s=requests.Session(); s.headers["User-Agent"]="Mozilla/5.0 (Windows NT 10.0; Win64; x64) personal job tracker"
-          src=json.load(open("data/sources.json"))
-          comps=[]
-          for line in open("companies.txt"):
-              line=line.strip()
-              if not line or line.startswith("#"): continue
-              p=[x.strip() for x in line.split("|")]
-              name=p[0]; dom=p[2] if len(p)>2 else ""
-              feeds=src.get(name,{}).get("feeds",[])
-              if dom and (not feeds or all(f["type"]=="workday" for f in feeds)):
-                  comps.append((name,dom.replace("www.","")))
-          FP={"eightfold":r"eightfold\.ai","icims":r"icims\.com","radancy":r"radancy|tbcdn\.talentbrew|/search-jobs","successfactors":r"successfactors|sapsf|jobs\.sap\.com|rmk-map","taleo":r"taleo\.net","oracle":r"oraclecloud\.com","avature":r"avature\.net","ukg":r"ultipro\.com|ukg\.net","adp":r"adp\.com/","paylocity":r"paylocity\.com","dayforce":r"dayforcehcm\.com","jobvite":r"jobvite\.com","workday":r"myworkday(?:jobs|site)\.com","greenhouse":r"greenhouse\.io","lever":r"lever\.co","phenom":r"phenompeople|phApp"}
-          def test(item):
-              name,dom=item
-              found=set(); seen_urls=[]
-              for u in [f"https://www.{dom}/careers",f"https://careers.{dom}/",f"https://jobs.{dom}/",f"https://{dom}/careers",f"https://www.{dom}/"]:
+          ph={"PNC":["https://careers.pnc.com/global/en"],"U.S. Bank":["https://careers.usbank.com/global/en"],"Huntington Bank":["https://huntington-careers.com/us/en","https://www.huntington.com/careers/us/en","https://careers.huntington.com/us/en"],
+              "State Street":["https://careers.statestreet.com/global/en"],"LPL Financial":["https://career.lpl.com/us/en","https://career.lpl.com/global/en"],"RBC Wealth Management":["https://jobs.rbc.com/us/en","https://jobs.rbc.com/ca/en"],
+              "TIAA":["https://careers.tiaa.org/global/en","https://careers.tiaa.org/us/en"],"Nuveen":["https://careers.tiaa.org/global/en"],"LGI Homes":["https://careers.lgihomes.com/us/en"],"Cigna":["https://jobs.thecignagroup.com/us/en"],
+              "Centene":["https://jobs.centene.com/us/en"],"Invesco":["https://careers.invesco.com/global/en","https://careers.invesco.com/us/en"],"Wells Fargo":["https://www.wellsfargojobs.com/en"],"Elevance Health":["https://careers.elevancehealth.com/us/en"],"Assurant":["https://jobs.assurant.com/us/en"]}
+          for name,bases in ph.items():
+              for b in bases:
                   try:
-                      r=s.get(u,timeout=12,allow_redirects=True)
-                  except Exception: continue
-                  if r.status_code!=200: continue
-                  t=r.url+" "+r.text[:600000]
-                  for k,pat in FP.items():
-                      if re.search(pat,t,re.I): found.add(k)
-                  seen_urls.append(r.url)
-                  if found - {"workday"}: break
-              return name, sorted(found), seen_urls[:1]
-          cnt=collections.Counter()
-          with cf.ThreadPoolExecutor(10) as pool:
-              for name,found,urls in pool.map(test, comps):
-                  for f in found: cnt[f]+=1
-                  print("FP",name,"|",",".join(found) or "-","|",urls[0] if urls else "")
-          print("COUNT",dict(cnt))
+                      r=s.get(b+"/search-results",params={"keywords":"Georgia"},timeout=15); t=r.text; i=t.find('"eagerLoadRefineSearch"')
+                      if i>0:
+                          d,_=json.JSONDecoder().raw_decode(t,t.index("{",i)); print("PH",name,b,d.get("totalHits")); break
+                      else: print("PHNO",name,b,r.status_code)
+                  except Exception as e: print("PHERR",name,b,e)
+          pl={"Henssler Financial":"https://www.henssler.com/careers/","Homrich Berg":"https://www.homrichberg.com/careers/","Sanctuary Wealth":"https://sanctuarywealth.com/careers/","Credit Union of Georgia":"https://cuofga.org/about/careers/","Lima One Capital":"https://www.limaone.com/careers/","Monroe Capital":"https://monroecap.com/careers-2/"}
+          for name,u in pl.items():
+              try:
+                  t=s.get(u,timeout=15).text
+                  links=set(re.findall(r"https?://recruiting\.paylocity\.com/[^\s\"'<>]+",t))
+                  print("PL",name,list(links)[:3])
+                  for l in list(links)[:1]:
+                      m=re.search(r"/(?:Jobs/All|jobs/All|Recruiting/Jobs/All)/([0-9a-fA-F-]{36})",l)
+                      if m:
+                          r=s.get(f"https://recruiting.paylocity.com/recruiting/jobs/All/{m.group(1)}",timeout=15)
+                          j=re.search(r"window\.pageData\s*=\s*(\{.*?\});",r.text,re.S)
+                          if j:
+                              d=json.loads(j.group(1)); jobs=d.get("Jobs",[])
+                              print("PLJOBS",name,len(jobs),[ (x.get("JobTitle"), (x.get("JobLocation") or {}).get("City"), x.get("JobId")) for x in jobs[:3]], list(jobs[0].keys())[:20] if jobs else "")
+                          else: print("PLNOJSON",name,r.status_code,r.text[:200])
+              except Exception as e: print("PLERR",name,e)
           PY
