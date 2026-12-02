@@ -1,16 +1,16 @@
 Looking for job boards for 1 companies
+  The Impact Partnership: Careers page (https://impactpartner.com/our-company-culture/)
+Reading 114 job boards
+  Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  Workday (wd5) is refusing requests right now; skipping its boards until the next run
   Workday (wd1) is refusing requests right now; skipping its boards until the next run
-  impactpartnership.wd5.myworkdayjobs.com answered 406: ''
-  impactpartnership.wd5.myworkdayjobs.com answered 422: '{"errorCode":"HTTP_422","errorCaseId":"90903BMX6ORQE0","httpStatus":422,"message":"","messageParams":{}}'
-  impactpartnership.wd5.myworkdayjobs.com answered 422: '{"errorCode":"HTTP_422","errorCaseId":"861746MX6ORST8","httpStatus":422,"message":"","messageParams":{}}'
-  The Impact Partnership: no public job board found
-Reading 113 job boards
   Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  Workday (wd1) is refusing requests right now; skipping its boards until the next run
   Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  Workday (wd1) is refusing requests right now; skipping its boards until the next run
+  Workday (wd1) is refusing requests right now; skipping its boards until the next run
   Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  Workday (wd1) is refusing requests right now; skipping its boards until the next run
   Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
-Matched 42 jobs (0 from job search services)
+  Workday (wd1) is refusing requests right now; skipping its boards until the next run
+Matched 55 jobs (0 from job search services)

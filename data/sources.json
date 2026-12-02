@@ -2293,8 +2293,14 @@
  "The Impact Partnership": {
   "checked": "2026-12-02",
   "failures": 0,
-  "feeds": [],
-  "hint_key": "impactpartnership|theimpactpartnership|impactpartnership.com"
+  "feeds": [
+   {
+    "page": "https://impactpartner.com/our-company-culture/",
+    "type": "links",
+    "where": "Marietta GA"
+   }
+  ],
+  "hint_key": "links:https://impactpartner.com/our-company-culture/@Marietta GA|impactpartner.com"
  },
  "Thomasville National Bank": {
   "checked": "2026-12-02",
