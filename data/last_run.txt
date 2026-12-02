@@ -3,14 +3,14 @@ Reading 81 job boards
   Workday (wd5) is refusing requests right now; skipping its boards until the next run
   Workday (wd5) is refusing requests right now; skipping its boards until the next run
   Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  Workday (wd501) is refusing requests right now; skipping its boards until the next run
+  Workday (wd1) is refusing requests right now; skipping its boards until the next run
+  Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  Workday (wd5) is refusing requests right now; skipping its boards until the next run
   Workday (wd5) is refusing requests right now; skipping its boards until the next run
   Workday (wd5) is refusing requests right now; skipping its boards until the next run
   Workday (wd1) is refusing requests right now; skipping its boards until the next run
   Workday (wd1) is refusing requests right now; skipping its boards until the next run
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd1) is refusing requests right now; skipping its boards until the next run
-  Workday (wd1) is refusing requests right now; skipping its boards until the next run
-  Workday (wd1) is refusing requests right now; skipping its boards until the next run
-JSearch: 4 jobs from 3 searches
-Matched 17 jobs (1 from job search services)
+  JSearch error: HTTPSConnectionPool(host='jsearch.p.rapidapi.com', port=443): Max retries exceeded with url: /search-v2?query=investment+analyst+in+Atlanta%2C+GA&num_pages=1&date_posted=week&country=us&exclude_job_publishers=BeBee%2CJooble%2CLensa%2CTalent.com%2CJobright (Caused by ReadTimeoutError("HTTPSConnectionPool(host='jsearch.p.rapidapi.com', port=443): Read timed out. (read timeout=30)"))
+JSearch: 17 jobs from 6 searches
+Matched 21 jobs (10 from job search services)
