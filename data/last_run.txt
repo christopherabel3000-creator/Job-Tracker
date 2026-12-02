@@ -1,26 +1,23 @@
-Looking for job boards for 11 companies
-  Bank OZK: iCIMS (careers-ozk.icims.com)
+Looking for job boards for 5 companies
+  Meritage Homes: Career site (https://careers.meritagehomes.com)
+  Bank OZK: Career site (https://careers.ozk.com)
+  Principal Financial Group: Career site (https://careers.principal.com)
+  First Citizens Bank: Career site (https://firstcitizens.jibeapply.com)
   PenFed Credit Union: iCIMS (careers-penfed.icims.com)
-  First Citizens Bank: iCIMS (external-firstcitizens.icims.com)
-  Principal Financial Group: iCIMS (careers-principal.icims.com)
-  Meritage Homes: iCIMS (careers-meritagehomes.icims.com)
-  CAPTRUST: iCIMS (careers-captrust.icims.com)
-  MSCI: iCIMS (uscareers-msci.icims.com)
-  Cobb EMC: iCIMS (careers-cobbemc.icims.com)
-  Trustmark: iCIMS (jobs-trustmark.icims.com)
-  GreenSky: iCIMS (careers-greensky.icims.com)
-  Renasant Bank: iCIMS (careers-renasant.icims.com)
 Reading 113 job boards
   Workday (wd1) is refusing requests right now; skipping its boards until the next run
   Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
   Workday (wd12) is refusing requests right now; skipping its boards until the next run
+  Workday (wd5) is refusing requests right now; skipping its boards until the next run
   Workday (wd1) is refusing requests right now; skipping its boards until the next run
   Workday (wd1) is refusing requests right now; skipping its boards until the next run
   Workday (wd12) is refusing requests right now; skipping its boards until the next run
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
   Workday (wd12) is refusing requests right now; skipping its boards until the next run
   Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  Workday (wd501) is refusing requests right now; skipping its boards until the next run
   Workday (wd1) is refusing requests right now; skipping its boards until the next run
-Matched 33 jobs (0 from job search services)
+  Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  Workday (wd501) is refusing requests right now; skipping its boards until the next run
+  Workday (wd503) is refusing requests right now; skipping its boards until the next run
+Matched 40 jobs (0 from job search services)

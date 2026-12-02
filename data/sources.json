@@ -242,11 +242,11 @@
   "failures": 0,
   "feeds": [
    {
-    "host": "careers-ozk.icims.com",
-    "type": "icims"
+    "base": "https://careers.ozk.com",
+    "type": "jibe"
    }
   ],
-  "hint_key": "https://careers-ozk.icims.com|ozk.com"
+  "hint_key": "jibe:https://careers.ozk.com|ozk.com"
  },
  "Bank of America": {
   "checked": "2026-12-02",
@@ -903,11 +903,11 @@
   "failures": 0,
   "feeds": [
    {
-    "host": "external-firstcitizens.icims.com",
-    "type": "icims"
+    "base": "https://firstcitizens.jibeapply.com",
+    "type": "jibe"
    }
   ],
-  "hint_key": "https://external-firstcitizens.icims.com|firstcitizens.com"
+  "hint_key": "jibe:https://firstcitizens.jibeapply.com|firstcitizens.com"
  },
  "First Horizon": {
   "checked": "2026-12-02",
@@ -1526,11 +1526,11 @@
   "failures": 0,
   "feeds": [
    {
-    "host": "careers-meritagehomes.icims.com",
-    "type": "icims"
+    "base": "https://careers.meritagehomes.com",
+    "type": "jibe"
    }
   ],
-  "hint_key": "https://careers-meritagehomes.icims.com|meritagehomes.com"
+  "hint_key": "jibe:https://careers.meritagehomes.com|meritagehomes.com"
  },
  "Merrill Lynch": {
   "checked": "2026-12-02",
@@ -1839,7 +1839,7 @@
     "type": "icims"
    }
   ],
-  "hint_key": "https://careers-penfed.icims.com|penfed.org"
+  "hint_key": "penfed|penfed.org"
  },
  "Percent": {
   "checked": "2026-12-01",
@@ -1935,11 +1935,11 @@
   "failures": 0,
   "feeds": [
    {
-    "host": "careers-principal.icims.com",
-    "type": "icims"
+    "base": "https://careers.principal.com",
+    "type": "jibe"
    }
   ],
-  "hint_key": "https://careers-principal.icims.com|principal.com"
+  "hint_key": "jibe:https://careers.principal.com|principal.com"
  },
  "Prudential": {
   "checked": "2026-12-01",
