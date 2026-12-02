@@ -27,7 +27,7 @@ TD Bank | td | td.com
 Citizens Bank | citizens | citizensbank.com
 KeyBank | keybank, key | key.com
 Huntington Bank | huntington | huntington.com
-Bank OZK | https://careers-ozk.icims.com | ozk.com
+Bank OZK | jibe:https://careers.ozk.com | ozk.com
 Cadence Bank | cadencebank, cadence | cadencebank.com
 Pinnacle Financial Partners | pinnacle, pnfp | pnfp.com
 First Horizon | firsthorizon | firsthorizon.com
@@ -44,7 +44,7 @@ Atlantic Union Bank | atlanticunion | atlanticunionbank.com
 Fidelity Bank Georgia | lionbank, fidelitysouthern | lionbank.com
 Piedmont Bank | piedmontbank | piedmont.bank
 Thomasville National Bank | tnbank | tnbank.net
-First Citizens Bank | https://external-firstcitizens.icims.com | firstcitizens.com
+First Citizens Bank | jibe:https://firstcitizens.jibeapply.com | firstcitizens.com
 Synchrony | synchrony | synchrony.com
 Ally Financial | ally | ally.com
 American Express | amex, americanexpress | americanexpress.com
@@ -65,7 +65,7 @@ Georgia United Credit Union | gucu | gucu.org
 Peach State Federal Credit Union | peachstatefcu | peachstatefcu.org
 Atlanta Postal Credit Union | apcu | apcu.com
 Navy Federal Credit Union | navyfederal | navyfederal.org
-PenFed Credit Union | https://careers-penfed.icims.com | penfed.org
+PenFed Credit Union | penfed | penfed.org
 
 ## Wealth management, brokerage, and advisors
 Merrill Lynch | bankofamerica | ml.com
@@ -113,7 +113,7 @@ Savant Wealth Management | savantwealth | savantwealth.com
 Brown Advisory | brownadvisory | brownadvisory.com
 Truist Wealth | phenom:https://careers.truist.com/us/en | truist.com
 Equitable | equitable | equitable.com
-Principal Financial Group | https://careers-principal.icims.com | principal.com
+Principal Financial Group | jibe:https://careers.principal.com | principal.com
 Lincoln Financial | lincolnfinancial, lfg | lincolnfinancial.com
 Prudential | prudential | prudential.com
 MetLife | metlife | metlife.com
@@ -238,7 +238,7 @@ D.R. Horton | drhorton | drhorton.com
 Lennar | lennar | lennar.com
 Toll Brothers | tollbrothers | tollbrothers.com
 Taylor Morrison | taylormorrison | taylormorrison.com
-Meritage Homes | https://careers-meritagehomes.icims.com | meritagehomes.com
+Meritage Homes | jibe:https://careers.meritagehomes.com | meritagehomes.com
 Century Communities | centurycommunities | centurycommunities.com
 Dream Finders Homes | dreamfindershomes | dreamfindershomes.com
 NVR | nvr, nvrinc | nvrinc.com

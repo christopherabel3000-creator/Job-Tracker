@@ -341,7 +341,11 @@ def discover(company):
         return None  # out of time; try this company on the next run
     feeds = []
     for h in company["hints"]:
-        if h.startswith("paylocity:"):
+        if h.startswith("jibe:"):
+            f = {"type": "jibe", "base": h[len("jibe:"):].strip().rstrip("/")}
+            if verify(f):
+                feeds.append(f)
+        elif h.startswith("paylocity:"):
             f = {"type": "paylocity", "guid": h[len("paylocity:"):].strip().lower()}
             if verify(f):
                 feeds.append(f)
@@ -353,7 +357,7 @@ def discover(company):
             f = feed_from_url(h)
             if f and verify(f):
                 feeds.append(f)
-    hint_slugs = [h for h in company["hints"] if not h.startswith(("http", "phenom:", "paylocity:")) and len(h) >= 3]
+    hint_slugs = [h for h in company["hints"] if not h.startswith(("http", "phenom:", "paylocity:", "jibe:")) and len(h) >= 3]
     if not feeds:
         for slug in hint_slugs:
             feeds += probe_slug(slug, company["name"])
@@ -423,6 +427,8 @@ def feed_label(f):
         return "Paylocity"
     if t == "icims":
         return f"iCIMS ({f['host']})"
+    if t == "jibe":
+        return f"Career site ({f['base']})"
     return f"{t.capitalize()} ({f['slug']})"
 
 
@@ -525,6 +531,8 @@ def fetch_feed(feed):
             return phenom_fetch(feed)
         if t == "icims":
             return icims_fetch(feed)
+        if t == "jibe":
+            return jibe_fetch(feed)
         if t == "paylocity":
             r = _request("GET", f"https://recruiting.paylocity.com/recruiting/jobs/All/{feed['guid']}")
             if r is None or r.status_code != 200:
@@ -661,6 +669,28 @@ def phenom_fetch(feed):
                 out[j.get("jobId") or url] = job(j.get("title"), " / ".join(locs), url, (j.get("postedDate") or "")[:10],
                                                  j.get("descriptionTeaser", ""), "remote" in (j.get("workplaceType") or "").lower())
             if len(jobs) < 10 or start + 10 >= (d.get("totalHits") or 0):
+                break
+    return list(out.values()) if answered else None
+
+
+def jibe_fetch(feed):
+    out, answered = {}, False
+    for word in SETTINGS.get("career_site_search_words", ["Georgia"]) + ["Remote"]:
+        for page in range(1, 11):
+            d = get_json(f"{feed['base']}/api/jobs", params={"page": page, "limit": 100, "location": word})
+            time.sleep(1)  # be gentle with the company's site
+            if d is None:
+                break
+            answered = True
+            items = d.get("jobs", [])
+            for it in items:
+                j = it.get("data", {})
+                where = j.get("full_location") or ", ".join(x for x in [j.get("city"), j.get("state")] if x)
+                text = strip_html(" ".join(str(j.get(k) or "") for k in ("description", "qualifications", "responsibilities")))
+                out[j.get("req_id") or j.get("apply_url")] = job(j.get("title"), where, j.get("apply_url") or f"{feed['base']}/jobs/{j.get('req_id')}",
+                                                                (j.get("posted_date") or "")[:10], text,
+                                                                "remote" in (j.get("location_type") or "").lower())
+            if len(items) < 100:
                 break
     return list(out.values()) if answered else None
 
