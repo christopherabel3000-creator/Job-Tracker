@@ -87,6 +87,16 @@
   "url": "https://www.jobleads.com/us/job/relationship-banker-ii-member-experience--atlanta--e3689aa04ecab1803252dcf65574df05b",
   "where": "Atlanta, GA (23 miles away)"
  },
+ "greensky|analyst financial planning analysis|atlanta ga 23 miles away": {
+  "company": "GreenSky",
+  "first_seen": "2026-12-02",
+  "last_seen": "2026-12-02",
+  "notes": [],
+  "posted": "2026-09-15",
+  "title": "Analyst, Financial Planning & Analysis",
+  "url": "https://careers-greensky.icims.com/jobs/5189/analyst%2c-financial-planning-%26-analysis/job",
+  "where": "Atlanta, GA (23 miles away)"
+ },
  "homrich berg|associate investment operations|atlanta ga 23 miles away": {
   "company": "Homrich Berg",
   "first_seen": "2026-12-02",
@@ -128,16 +138,6 @@
   "title": "Private Client Banker -Haynes Bridge & North Point - Alpharetta , GA",
   "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210812312",
   "where": "Alpharetta, GA (19 miles away)"
- },
- "lima one capital|regional loan officer|remote": {
-  "company": "Lima One Capital",
-  "first_seen": "2026-12-02",
-  "last_seen": "2026-12-02",
-  "notes": [],
-  "posted": "2026-07-01",
-  "title": "Regional Loan Officer",
-  "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4297152",
-  "where": "Remote"
  },
  "mercer advisors|national client service specialist|remote": {
   "company": "Mercer Advisors",
@@ -351,17 +351,7 @@
   "notes": [],
   "posted": "2026-11-03",
   "title": "Brokerage Registered Client Service Associate",
-  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Brokerage-Registered-Client-Service-Associate_R0120732/apply",
-  "where": "Atlanta, GA (23 miles away)"
- },
- "truist|grandbridge capital markets associate|atlanta ga 23 miles away": {
-  "company": "Truist",
-  "first_seen": "2026-12-02",
-  "last_seen": "2026-12-02",
-  "notes": [],
-  "posted": "2026-11-16",
-  "title": "Grandbridge Capital Markets Associate",
-  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Grandbridge-Capital-Markets-Associate_R0120051/apply",
+  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Brokerage-Registered-Client-Service-Associate_R0121239/apply",
   "where": "Atlanta, GA (23 miles away)"
  },
  "truist|relationship banker lawrenceville athens area|decatur ga 25 miles away": {
