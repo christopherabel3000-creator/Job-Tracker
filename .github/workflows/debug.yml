@@ -1,0 +1,24 @@
+name: Debug
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          pip install -q requests
+          python3 - <<'PY'
+          import requests, json, time, collections
+          s=requests.Session(); s.headers["User-Agent"]="Mozilla/5.0 (personal job tracker)"
+          def ph(base,q):
+              r=s.get(base+"/search-results",params=q,timeout=20)
+              t=r.text; i=t.find('"eagerLoadRefineSearch"')
+              if i<0: return (r.status_code,None,[])
+              d,_=json.JSONDecoder().raw_decode(t,t.index("{",i))
+              return (r.status_code,d.get("totalHits"),d.get("data",{}).get("jobs",[]))
+          for base in ["https://careers.truist.com/us/en","https://careers.regions.com/us/en"]:
+              for kw in ["Atlanta","Marietta","Kennesaw","Georgia"]:
+                  st,tot,jobs=ph(base,{"keywords":kw})
+                  c=collections.Counter((j.get("state") or "?") for j in jobs)
+                  print("PH",base.split("/")[2],kw,st,tot,dict(c),[j.get("title") for j in jobs[:3]])
+                  time.sleep(2)
+          PY
