@@ -1,12 +1,19 @@
-Looking for job boards for 0 companies
+Looking for job boards for 4 companies
+  Regions Bank: Career site (https://careers.regions.com/us/en)
+  Truist: Career site (https://careers.truist.com/us/en)
+  Truist Wealth: Career site (https://careers.truist.com/us/en)
+  Truist Securities: Career site (https://careers.truist.com/us/en)
 Reading 81 job boards
+  Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  Workday (wd1) is refusing requests right now; skipping its boards until the next run
+  Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  Workday (wd1) is refusing requests right now; skipping its boards until the next run
   Workday (wd1) is refusing requests right now; skipping its boards until the next run
   Workday (wd5) is refusing requests right now; skipping its boards until the next run
   Workday (wd5) is refusing requests right now; skipping its boards until the next run
   Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
   Workday (wd1) is refusing requests right now; skipping its boards until the next run
-Matched 25 jobs (0 from job search services)
+  Workday (wd5) is refusing requests right now; skipping its boards until the next run
+Matched 33 jobs (0 from job search services)

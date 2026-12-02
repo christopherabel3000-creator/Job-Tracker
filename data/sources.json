@@ -1870,17 +1870,15 @@
   "hint_key": "readycapital|readycapital.com"
  },
  "Regions Bank": {
-  "checked": "2026-12-01",
+  "checked": "2026-12-02",
   "failures": 0,
   "feeds": [
    {
-    "host": "regions.wd5.myworkdayjobs.com",
-    "site": "Regions_Careers",
-    "tenant": "regions",
-    "type": "workday"
+    "base": "https://careers.regions.com/us/en",
+    "type": "phenom"
    }
   ],
-  "hint_key": "https://regions.wd5.myworkdayjobs.com/Regions_Careers|regions.com"
+  "hint_key": "phenom:https://careers.regions.com/us/en|regions.com"
  },
  "Renasant Bank": {
   "checked": "2026-12-01",
@@ -2181,29 +2179,37 @@
   "hint_key": "trimont|trimont.com"
  },
  "Truist": {
-  "checked": "2026-12-01",
+  "checked": "2026-12-02",
   "failures": 0,
   "feeds": [
    {
-    "host": "truist.wd1.myworkdayjobs.com",
-    "site": "Careers",
-    "tenant": "truist",
-    "type": "workday"
+    "base": "https://careers.truist.com/us/en",
+    "type": "phenom"
    }
   ],
-  "hint_key": "https://truist.wd1.myworkdayjobs.com/Careers|truist.com"
+  "hint_key": "phenom:https://careers.truist.com/us/en|truist.com"
  },
  "Truist Securities": {
-  "checked": "2026-12-01",
+  "checked": "2026-12-02",
   "failures": 0,
-  "feeds": [],
-  "hint_key": "truist|truistsecurities.com"
+  "feeds": [
+   {
+    "base": "https://careers.truist.com/us/en",
+    "type": "phenom"
+   }
+  ],
+  "hint_key": "phenom:https://careers.truist.com/us/en|truistsecurities.com"
  },
  "Truist Wealth": {
-  "checked": "2026-12-01",
+  "checked": "2026-12-02",
   "failures": 0,
-  "feeds": [],
-  "hint_key": "truist|truist.com"
+  "feeds": [
+   {
+    "base": "https://careers.truist.com/us/en",
+    "type": "phenom"
+   }
+  ],
+  "hint_key": "phenom:https://careers.truist.com/us/en|truist.com"
  },
  "Trustmark": {
   "checked": "2026-12-01",
