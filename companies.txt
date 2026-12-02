@@ -20,8 +20,8 @@ Bank of America | bankofamerica, bofa | bankofamerica.com
 JPMorgan Chase | https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001 | jpmorganchase.com
 Citi | citi | citigroup.com
 Fifth Third Bank | fifththird, 53 | 53.com
-PNC | pnc | pnc.com
-U.S. Bank | usbank | usbank.com
+PNC | phenom:https://careers.pnc.com/global/en | pnc.com
+U.S. Bank | phenom:https://careers.usbank.com/global/en | usbank.com
 Capital One | capitalone | capitalonecareers.com
 TD Bank | td | td.com
 Citizens Bank | citizens | citizensbank.com
@@ -34,7 +34,7 @@ First Horizon | firsthorizon | firsthorizon.com
 ServisFirst Bank | servisfirst | servisfirstbank.com
 Renasant Bank | renasant | renasantbank.com
 United Community Bank | ucbi, unitedcommunitybank | ucbi.com
-SouthState Bank | southstate | southstatebank.com
+SouthState Bank | phenom:https://careers.southstatebank.com/us/en | southstatebank.com
 Colony Bank | colonybank | colony.bank
 Wintrust | wintrust | wintrust.com
 Trustmark | trustmark | trustmark.com
@@ -54,13 +54,13 @@ Morgan Stanley | morganstanley, ms | morganstanley.com
 UBS | ubs | ubs.com
 Barclays | barclays | barclays.com
 HSBC | hsbc | hsbc.com
-BMO | bmo | bmo.com
+BMO | phenom:https://jobs.bmo.com/us/en | bmo.com
 Santander | santander | santanderus.com
 Delta Community Credit Union | deltacommunity, deltacommunitycu | deltacommunitycu.com
 LGE Community Credit Union | lgeccu | lgeccu.org
 Georgia's Own Credit Union | georgiasown | georgiasown.org
 Associated Credit Union | acuonline | acuonline.org
-Credit Union of Georgia | cuofga | cuofga.org
+Credit Union of Georgia | paylocity:3f73085e-862d-4e0b-86ff-bdef434162a4 | cuofga.org
 Georgia United Credit Union | gucu | gucu.org
 Peach State Federal Credit Union | peachstatefcu | peachstatefcu.org
 Atlanta Postal Credit Union | apcu | apcu.com
@@ -103,7 +103,7 @@ Corient | corient | corient.com
 Homrich Berg | homrichberg | homrichberg.com
 SignatureFD | signaturefd | signaturefd.com
 Balentine | balentine | balentine.com
-Henssler Financial | henssler | henssler.com
+Henssler Financial | paylocity:4ebd185a-75ef-415b-a031-c0559c8e1893 | henssler.com
 Tutterow Group | tutterowgroup | tutterowgroup.com
 Synovus Trust | synovus | synovus.com
 Alex. Brown | raymondjames | alexbrown.com
@@ -177,7 +177,7 @@ Hercules Capital | herculescapital | htgc.com
 Main Street Capital | mainstcapital | mainstcapital.com
 Federated Hermes | federatedhermes | federatedhermes.com
 T. Rowe Price | troweprice | troweprice.com
-Franklin Templeton | franklintempleton | franklintempleton.com
+Franklin Templeton | phenom:https://careers.franklintempleton.com/us/en | franklintempleton.com
 BlackRock | blackrock | blackrock.com
 PIMCO | pimco | pimco.com
 Nuveen | nuveen | nuveen.com
@@ -196,7 +196,7 @@ Avila Real Estate Capital | avila, avilarecapital, avilarealestatecapital | avil
 Ascent Developer Solutions | ascentds | ascentds.com
 Builders Capital | builderscapital | builderscapital.com
 Kiavi | kiavi | kiavi.com
-Lima One Capital | limaone, limaonecapital | limaone.com
+Lima One Capital | paylocity:37f59fff-6b9d-42e5-a00a-ff10666361e8 | limaone.com
 RCN Capital | rcncapital | rcncapital.com
 Groundfloor | groundfloor | groundfloor.com
 Easy Street Capital | easystreetcapital | easystreetcap.com
@@ -248,9 +248,9 @@ Brookfield Residential | brookfieldresidential | brookfieldresidential.com
 
 ## Fintech and payments
 Global Payments | globalpayments | globalpayments.com
-Fiserv | fiserv | fiserv.com
+Fiserv | phenom:https://careers.fiserv.com/us/en | fiserv.com
 Worldpay | worldpay | worldpay.com
-Elavon | elavon | elavon.com
+Elavon | phenom:https://careers.usbank.com/global/en | elavon.com
 Greenlight | greenlight | greenlight.com
 Bakkt | bakkt | bakkt.com
 Cardlytics | cardlytics | cardlytics.com
@@ -304,7 +304,7 @@ Graphic Packaging | graphicpkg, graphicpackaging | graphicpkg.com
 Mohawk Industries | mohawkind, mohawk | mohawkind.com
 Newell Brands | newellbrands, newell | newellbrands.com
 Carter's | carters | carters.com
-Floor & Decor | flooranddecor | flooranddecor.com
+Floor & Decor | phenom:https://careers.flooranddecor.com/us/en | flooranddecor.com
 Rollins | rollins | rollins.com
 Cox Enterprises | coxenterprises, cox | coxenterprises.com
 Cox Automotive | cox | coxautoinc.com
@@ -316,7 +316,7 @@ Assurant | assurant | assurant.com
 Primerica | primerica | primerica.com
 Aflac | aflac | aflac.com
 Elevance Health | elevancehealth | elevancehealth.com
-Cigna | cigna | cigna.com
+Cigna | phenom:https://jobs.thecignagroup.com/us/en | cigna.com
 Centene | centene | centene.com
 UnitedHealth Group | uhg, unitedhealthgroup | unitedhealthgroup.com
 Molina Healthcare | molina, molinahealthcare | molinahealthcare.com

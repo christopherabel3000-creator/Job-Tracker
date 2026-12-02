@@ -197,6 +197,7 @@ ATS_URL_PATTERNS = [
     ("bamboohr", re.compile(r"https?://([a-z0-9-]+)\.bamboohr\.com")),
     ("recruitee", re.compile(r"https?://([a-z0-9-]+)\.recruitee\.com")),
     ("breezy", re.compile(r"https?://([a-z0-9-]+)\.breezy\.hr")),
+    ("paylocity", re.compile(r"recruiting\.paylocity\.com/recruiting/jobs/All/([0-9a-fA-F-]{36})", re.I)),
     ("oracle", re.compile(r"https?://([a-z0-9.-]+\.fa(?:\.[a-z0-9-]+)?\.oraclecloud\.com)/hcmUI/CandidateExperience/[a-z]{2}/sites/([A-Za-z0-9_]+)")),
 ]
 
@@ -216,6 +217,8 @@ def feed_from_url(url):
         if kind == "oracle":
             host, site = m.groups()
             return {"type": "oracle", "host": host, "site": site}
+        if kind == "paylocity":
+            return {"type": "paylocity", "guid": m.group(1).lower()}
         slug = m.group(1)
         if slug.lower() in BAD_SLUGS:
             continue
@@ -289,8 +292,15 @@ def scan_careers_pages(company):
             f = feed_from_url(candidate.replace("\\/", "/"))
             if f and f not in feeds and belongs(f, company):
                 feeds.append(f)
+        if not feeds:
+            detail = re.search(r"https?://recruiting\.paylocity\.com/recruiting/jobs/Details/\d+[^\s\"'<>]*", text, re.I)
+            if detail:
+                r2 = _request("GET", detail.group(0))
+                f = feed_from_url(r2.text) if r2 is not None and r2.status_code == 200 else None
+                if f:
+                    feeds.append(f)
         if not feeds and "eagerLoadRefineSearch" in text:
-            m = re.match(r"(https://[^/]+(?:/[a-z]{2}/[a-z]{2})?)", r.url)
+            m = re.match(r"(https://[^/]+(?:/(?:[a-z]{2}|global)/[a-z]{2})?)", r.url)
             if m:
                 feeds.append({"type": "phenom", "base": m.group(1)})
         if feeds:
@@ -301,7 +311,7 @@ def scan_careers_pages(company):
 def belongs(feed, company):
     """A link on a company's site can point at another company's board (a partner, a subsidiary). Keep only likely matches."""
     key = feed.get("slug") or feed.get("tenant") or ""
-    if feed["type"] in ("oracle", "phenom"):
+    if feed["type"] in ("oracle", "phenom", "paylocity"):
         return True
     key = re.sub(r"[^a-z0-9]", "", key.lower())
     names = [re.sub(r"[^a-z0-9]", "", x.lower()) for x in company["hints"] + name_slugs(company["name"]) + [company["domain"].split(".")[0]]]
@@ -328,7 +338,11 @@ def discover(company):
         return None  # out of time; try this company on the next run
     feeds = []
     for h in company["hints"]:
-        if h.startswith("phenom:"):
+        if h.startswith("paylocity:"):
+            f = {"type": "paylocity", "guid": h[len("paylocity:"):].strip().lower()}
+            if verify(f):
+                feeds.append(f)
+        elif h.startswith("phenom:"):
             f = {"type": "phenom", "base": h[len("phenom:"):].rstrip("/")}
             if verify(f):
                 feeds.append(f)
@@ -336,7 +350,7 @@ def discover(company):
             f = feed_from_url(h)
             if f and verify(f):
                 feeds.append(f)
-    hint_slugs = [h for h in company["hints"] if not h.startswith(("http", "phenom:")) and len(h) >= 3]
+    hint_slugs = [h for h in company["hints"] if not h.startswith(("http", "phenom:", "paylocity:")) and len(h) >= 3]
     if not feeds:
         for slug in hint_slugs:
             feeds += probe_slug(slug, company["name"])
@@ -402,6 +416,8 @@ def feed_label(f):
         return f"Oracle ({f['host']} {f['site']})"
     if t == "phenom":
         return f"Career site ({f['base']})"
+    if t == "paylocity":
+        return "Paylocity"
     return f"{t.capitalize()} ({f['slug']})"
 
 
@@ -502,6 +518,20 @@ def fetch_feed(feed):
             return oracle_fetch(feed, SETTINGS["big_board_search_words"])
         if t == "phenom":
             return phenom_fetch(feed)
+        if t == "paylocity":
+            r = _request("GET", f"https://recruiting.paylocity.com/recruiting/jobs/All/{feed['guid']}")
+            if r is None or r.status_code != 200:
+                return None
+            m = re.search(r"window\.pageData\s*=\s*(\{.*?\});\s*</script>", r.text, re.S) or re.search(r"window\.pageData\s*=\s*(\{.*?\});", r.text, re.S)
+            if not m:
+                return None
+            out = []
+            for j in json.loads(m.group(1)).get("Jobs", []):
+                loc = j.get("JobLocation") or {}
+                where = ", ".join(x for x in [loc.get("City"), loc.get("State")] if x) or j.get("LocationName", "")
+                out.append(job(j.get("JobTitle"), where, f"https://recruiting.paylocity.com/Recruiting/Jobs/Details/{j.get('JobId')}",
+                               (j.get("PublishedDate") or "")[:10], strip_html(j.get("Description", "")), j.get("IsRemote")))
+            return out
     except Exception as e:  # one bad board should never stop the run
         log(f"  error reading {feed_label(feed)}: {e}")
         return None
