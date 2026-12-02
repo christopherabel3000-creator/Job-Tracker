@@ -8,6 +8,12 @@ on:
   schedule:
     - cron: "33 13,14,15,16,17,18 * * *"
   workflow_dispatch:
+    inputs:
+      skip_search_services:
+        description: "Skip JSearch on this run (saves its monthly searches when testing)"
+        type: choice
+        options: ["no", "yes"]
+        default: "no"
 
 permissions:
   contents: write
@@ -51,6 +57,7 @@ jobs:
         if: steps.when.outputs.go == 'yes'
         env:
           RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+          SKIP_SEARCH_SERVICES: ${{ inputs.skip_search_services }}
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
         run: python3 jobtracker.py

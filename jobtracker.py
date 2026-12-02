@@ -82,7 +82,7 @@ def _request(method, url, **kw):
             if "myworkdayjobs.com" in url:
                 with WORKDAY_GATE:
                     r = HTTP.request(method, url, timeout=TIMEOUT, **kw)
-                    time.sleep(1.0 if r.status_code != 429 else 20)
+                    time.sleep(SETTINGS.get("workday_seconds_between_requests", 3))
             elif slow:
                 with SLOW_GATE:
                     r = HTTP.request(method, url, timeout=TIMEOUT, **kw)
@@ -96,7 +96,10 @@ def _request(method, url, **kw):
                 log(f"  {url.split('/')[2]} failed: {type(e).__name__}")
             time.sleep(2 * (attempt + 1))
             continue
-        if r.status_code in (429, 503) and cluster and attempt >= 1:
+        if r.status_code in (429, 503) and cluster and attempt < 2:
+            time.sleep(60)  # Workday wants a pause; wait a minute and try again
+            continue
+        if r.status_code in (429, 503) and cluster:
             BLOCKED.add(cluster)
             log(f"  Workday ({cluster}) is refusing requests right now; skipping its boards until the next run")
             return None
@@ -547,6 +550,20 @@ def workday_fetch(feed):
         for word in SETTINGS["big_board_search_words"]:
             collect({"appliedFacets": {}, "searchText": word})
     candidates = [p for p in raw if title_ok(p.get("title", ""))[0]]
+    if picks:
+        # The board already filtered these to nearby locations, so skip the per-job lookups (fewer requests = no blocking).
+        out = []
+        for p in candidates:
+            loc = p.get("locationsText", "")
+            several = bool(re.match(r"\d+ Locations", loc))
+            j = job(p.get("title"), "Several locations near Atlanta, GA" if several else loc,
+                    f"https://{feed['host']}/en-US/{feed['site']}{p['externalPath']}", workday_posted(p.get("postedOn", "")))
+            if several:
+                j["extra_note"] = "listed at several locations"
+            if not place_verdict(j["location"], False)[0]:
+                j["location"] = "Near Atlanta, GA"
+            out.append(j)
+        return out
     def detail(p):
         d = get_json(base + p["externalPath"], headers={"Accept": "application/json"})
         info = (d or {}).get("jobPostingInfo") or {}
@@ -556,6 +573,18 @@ def workday_fetch(feed):
                    (info.get("remoteType") or "").lower().startswith("remote"))
     with cf.ThreadPoolExecutor(3) as pool:
         return list(pool.map(detail, candidates))
+
+
+def workday_posted(text):
+    t = (text or "").lower()
+    if "today" in t:
+        return TODAY
+    if "yesterday" in t:
+        return (NOW.date() - dt.timedelta(days=1)).isoformat()
+    m = re.search(r"(\d+)\+? days? ago", t)
+    if m and "+" not in t:
+        return (NOW.date() - dt.timedelta(days=int(m.group(1)))).isoformat()
+    return ""
 
 
 def phenom_page(feed, word, start):
@@ -617,7 +646,7 @@ def oracle_fetch(feed, words, limit=200):
 
 def aggregator_jobs():
     out = []
-    key = os.environ.get("RAPIDAPI_KEY")
+    key = None if os.environ.get("SKIP_SEARCH_SERVICES") == "yes" else os.environ.get("RAPIDAPI_KEY")
     if key:
         queries = SETTINGS["search_service_queries"]
         per_day = SETTINGS.get("jsearch_queries_per_day", 6)
@@ -780,7 +809,7 @@ def judge(j):
     yrs = years_asked(desc)
     if yrs is not None and yrs > SETTINGS["max_years_experience_asked"]:
         return None
-    notes = []
+    notes = [j["extra_note"]] if j.get("extra_note") else []
     if yrs:
         notes.append(f"asks for {yrs}+ year{'s' if yrs > 1 else ''} of experience")
     if j.get("via"):
