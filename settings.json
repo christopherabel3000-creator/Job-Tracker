@@ -69,7 +69,8 @@
     "cre (?:analyst|underwriter|associate)",
     "corporate banking (?:analyst|associate)",
     "associate banker",
-    "banking (?:development|analyst) program"
+    "banking (?:development|analyst) program",
+    "case design(?:er)?"
   ],
   "title_must_not_contain": [
     "senior",
@@ -186,7 +187,8 @@
     "credit analyst remote",
     "real estate credit analyst remote",
     "junior analyst private credit remote",
-    "equity research associate Atlanta"
+    "equity research associate Atlanta",
+    "junior case design in Marietta, GA"
   ],
   "jsearch_queries_per_day": 6,
   "adzuna_searches": [
