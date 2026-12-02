@@ -27,24 +27,24 @@ TD Bank | td | td.com
 Citizens Bank | citizens | citizensbank.com
 KeyBank | keybank, key | key.com
 Huntington Bank | huntington | huntington.com
-Bank OZK | ozk, bankozk | ozk.com
+Bank OZK | https://careers-ozk.icims.com | ozk.com
 Cadence Bank | cadencebank, cadence | cadencebank.com
 Pinnacle Financial Partners | pinnacle, pnfp | pnfp.com
 First Horizon | firsthorizon | firsthorizon.com
 ServisFirst Bank | servisfirst | servisfirstbank.com
-Renasant Bank | renasant | renasantbank.com
+Renasant Bank | https://careers-renasant.icims.com | renasantbank.com
 United Community Bank | ucbi, unitedcommunitybank | ucbi.com
 SouthState Bank | phenom:https://careers.southstatebank.com/us/en | southstatebank.com
 Colony Bank | colonybank | colony.bank
 Wintrust | wintrust | wintrust.com
-Trustmark | trustmark | trustmark.com
+Trustmark | https://jobs-trustmark.icims.com | trustmark.com
 Hancock Whitney | hancockwhitney | hancockwhitney.com
 BankUnited | bankunited | bankunited.com
 Atlantic Union Bank | atlanticunion | atlanticunionbank.com
 Fidelity Bank Georgia | lionbank, fidelitysouthern | lionbank.com
 Piedmont Bank | piedmontbank | piedmont.bank
 Thomasville National Bank | tnbank | tnbank.net
-First Citizens Bank | firstcitizens | firstcitizens.com
+First Citizens Bank | https://external-firstcitizens.icims.com | firstcitizens.com
 Synchrony | synchrony | synchrony.com
 Ally Financial | ally | ally.com
 American Express | amex, americanexpress | americanexpress.com
@@ -65,7 +65,7 @@ Georgia United Credit Union | gucu | gucu.org
 Peach State Federal Credit Union | peachstatefcu | peachstatefcu.org
 Atlanta Postal Credit Union | apcu | apcu.com
 Navy Federal Credit Union | navyfederal | navyfederal.org
-PenFed Credit Union | penfed | penfed.org
+PenFed Credit Union | https://careers-penfed.icims.com | penfed.org
 
 ## Wealth management, brokerage, and advisors
 Merrill Lynch | bankofamerica | ml.com
@@ -92,7 +92,7 @@ Fisher Investments | fisherinvestments | fisherinvestments.com
 Creative Planning | creativeplanning | creativeplanning.com
 Mariner | mariner, marinerwealthadvisors | mariner.com
 Cerity Partners | ceritypartners | ceritypartners.com
-CAPTRUST | captrust | captrust.com
+CAPTRUST | https://careers-captrust.icims.com | captrust.com
 Wealth Enhancement Group | wealthenhancement, weg | wealthenhancement.com
 Mercer Advisors | merceradvisors | merceradvisors.com
 Wealthspire Advisors | wealthspire | wealthspire.com
@@ -110,11 +110,10 @@ Alex. Brown | raymondjames | alexbrown.com
 Sanctuary Wealth | sanctuarywealth | sanctuarywealth.com
 Hightower Advisors | hightower, hightoweradvisors | hightoweradvisors.com
 Savant Wealth Management | savantwealth | savantwealth.com
-Captrust Advisors | captrust | captrust.com
 Brown Advisory | brownadvisory | brownadvisory.com
 Truist Wealth | phenom:https://careers.truist.com/us/en | truist.com
 Equitable | equitable | equitable.com
-Principal Financial Group | principal | principal.com
+Principal Financial Group | https://careers-principal.icims.com | principal.com
 Lincoln Financial | lincolnfinancial, lfg | lincolnfinancial.com
 Prudential | prudential | prudential.com
 MetLife | metlife | metlife.com
@@ -142,7 +141,7 @@ Raymond James Capital Markets | raymondjames | raymondjames.com
 Morningstar | morningstar | morningstar.com
 Moody's | moodys | moodys.com
 S&P Global | spgi, spglobal | spglobal.com
-MSCI | msci | msci.com
+MSCI | https://uscareers-msci.icims.com | msci.com
 Fitch Ratings | fitch, fitchratings | fitch.group
 KBRA | kbra | kbra.com
 FactSet | factset | factset.com
@@ -239,7 +238,7 @@ D.R. Horton | drhorton | drhorton.com
 Lennar | lennar | lennar.com
 Toll Brothers | tollbrothers | tollbrothers.com
 Taylor Morrison | taylormorrison | taylormorrison.com
-Meritage Homes | meritagehomes | meritagehomes.com
+Meritage Homes | https://careers-meritagehomes.icims.com | meritagehomes.com
 Century Communities | centurycommunities | centurycommunities.com
 Dream Finders Homes | dreamfindershomes | dreamfindershomes.com
 NVR | nvr, nvrinc | nvrinc.com
@@ -323,8 +322,8 @@ Molina Healthcare | molina, molinahealthcare | molinahealthcare.com
 WellStar Health System | wellstar | wellstar.org
 Piedmont Healthcare | piedmont | piedmont.org
 Emory Healthcare | emory | emoryhealthcare.org
-Cobb EMC | cobbemc | cobbemc.com
-GreenSky | greensky | greensky.com
+Cobb EMC | https://careers-cobbemc.icims.com | cobbemc.com
+GreenSky | https://careers-greensky.icims.com | greensky.com
 Atlanta Gas Light | southernco | atlantagaslight.com
 Intercontinental Hotels Group | ihg | ihgplc.com
 Manheim | cox | manheim.com

@@ -54,7 +54,7 @@ HTTP = session()
 import threading
 
 # Workday and some career sites refuse bursts of requests, so those hosts get a few at a time, with retries.
-SLOW_HOSTS = ("myworkdayjobs.com", "oraclecloud.com", "/search-results")
+SLOW_HOSTS = ("myworkdayjobs.com", "oraclecloud.com", "/search-results", "icims.com")
 SLOW_GATE = threading.Semaphore(3)
 WORKDAY_GATE = threading.Semaphore(1)  # Workday limits requests across all its companies
 BAD = {}
@@ -198,6 +198,7 @@ ATS_URL_PATTERNS = [
     ("recruitee", re.compile(r"https?://([a-z0-9-]+)\.recruitee\.com")),
     ("breezy", re.compile(r"https?://([a-z0-9-]+)\.breezy\.hr")),
     ("paylocity", re.compile(r"recruiting\.paylocity\.com/recruiting/jobs/All/([0-9a-fA-F-]{36})", re.I)),
+    ("icims", re.compile(r"https?://((?:careers|jobs|external|uscareers|globalcareers)-[a-z0-9-]+\.icims\.com)", re.I)),
     ("oracle", re.compile(r"https?://([a-z0-9.-]+\.fa(?:\.[a-z0-9-]+)?\.oraclecloud\.com)/hcmUI/CandidateExperience/[a-z]{2}/sites/([A-Za-z0-9_]+)")),
 ]
 
@@ -217,6 +218,8 @@ def feed_from_url(url):
         if kind == "oracle":
             host, site = m.groups()
             return {"type": "oracle", "host": host, "site": site}
+        if kind == "icims":
+            return {"type": "icims", "host": m.group(1).lower()}
         if kind == "paylocity":
             return {"type": "paylocity", "guid": m.group(1).lower()}
         slug = m.group(1)
@@ -311,7 +314,7 @@ def scan_careers_pages(company):
 def belongs(feed, company):
     """A link on a company's site can point at another company's board (a partner, a subsidiary). Keep only likely matches."""
     key = feed.get("slug") or feed.get("tenant") or ""
-    if feed["type"] in ("oracle", "phenom", "paylocity"):
+    if feed["type"] in ("oracle", "phenom", "paylocity", "icims"):
         return True
     key = re.sub(r"[^a-z0-9]", "", key.lower())
     names = [re.sub(r"[^a-z0-9]", "", x.lower()) for x in company["hints"] + name_slugs(company["name"]) + [company["domain"].split(".")[0]]]
@@ -418,6 +421,8 @@ def feed_label(f):
         return f"Career site ({f['base']})"
     if t == "paylocity":
         return "Paylocity"
+    if t == "icims":
+        return f"iCIMS ({f['host']})"
     return f"{t.capitalize()} ({f['slug']})"
 
 
@@ -518,6 +523,8 @@ def fetch_feed(feed):
             return oracle_fetch(feed, SETTINGS["big_board_search_words"])
         if t == "phenom":
             return phenom_fetch(feed)
+        if t == "icims":
+            return icims_fetch(feed)
         if t == "paylocity":
             r = _request("GET", f"https://recruiting.paylocity.com/recruiting/jobs/All/{feed['guid']}")
             if r is None or r.status_code != 200:
@@ -656,6 +663,36 @@ def phenom_fetch(feed):
             if len(jobs) < 10 or start + 10 >= (d.get("totalHits") or 0):
                 break
     return list(out.values()) if answered else None
+
+
+ICIMS_CARD = re.compile(r'<li class="iCIMS_JobCardItem">(.*?)</li>', re.S)
+
+
+def icims_fetch(feed):
+    out, seen = [], set()
+    for page in range(SETTINGS.get("icims_max_pages", 40)):
+        r = _request("GET", f"https://{feed['host']}/jobs/search", params={"ss": "1", "in_iframe": "1", "pr": str(page)})
+        time.sleep(1)  # be gentle with the company's site
+        if r is None or r.status_code != 200:
+            return out if page else None
+        new = 0
+        for card in ICIMS_CARD.findall(r.text):
+            link = re.search(r'<a href="([^"]+/jobs/(\d+)/[^"]+)"[^>]*class="iCIMS_Anchor"', card)
+            if not link or link.group(2) in seen:
+                continue
+            seen.add(link.group(2))
+            new += 1
+            title = re.search(r"<h3[^>]*>(.*?)</h3>", card, re.S)
+            loc = re.search(r'field-label">Job Locations?</span>\s*<span[^>]*>(.*?)</span>', card, re.S)
+            when = re.search(r'title="(\d{1,2})/(\d{1,2})/(\d{4})', card)
+            posted = f"{when.group(3)}-{int(when.group(1)):02d}-{int(when.group(2)):02d}" if when else ""
+            where = strip_html(loc.group(1)) if loc else ""
+            out.append(job(strip_html(title.group(1)) if title else "", where.replace(" | ", " / "),
+                           link.group(1).replace("?in_iframe=1", "").replace("&in_iframe=1", ""), posted,
+                           remote="remote" in where.lower()))
+        if new == 0:
+            break
+    return out
 
 
 def oracle_fetch(feed, words, limit=200):
