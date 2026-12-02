@@ -3,41 +3,19 @@ on: workflow_dispatch
 jobs:
   d:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        n: [1,2,3,4,5,6,7,8]
     steps:
       - run: |
           pip install -q requests
           python3 - <<'PY'
-          import requests, time, json
+          import requests
           s=requests.Session(); s.headers["User-Agent"]="Mozilla/5.0 (personal job tracker)"
-          H={"Accept":"application/json","Content-Type":"application/json"}
-          def post(host,ten,site,body):
-              r=s.post(f"https://{host}/wday/cxs/{ten}/{site}/jobs",json=body,headers=H,timeout=20)
-              return r
-          r=post("truist.wd1.myworkdayjobs.com","truist","Careers",{"appliedFacets":{},"limit":1,"offset":0,"searchText":""})
-          print("T0",r.status_code, dict((k,v) for k,v in r.headers.items() if k.lower() in ("retry-after","x-ratelimit-limit","x-ratelimit-remaining","server")))
-          d=r.json()
-          def walk(fs,depth=0):
-              for f in fs or []:
-                  vals=f.get("values",[]) or []
-                  print("FACET",depth,f.get("facetParameter"),f.get("descriptor"),len(vals))
-                  for v in vals:
-                      if v.get("values"): walk([v],depth+1)
-                      elif any(w in (v.get("descriptor") or "") for w in ("Atlanta","GA","Georgia","Marietta","Kennesaw","Remote")):
-                          print("   VAL",f.get("facetParameter"),v.get("id"),v.get("descriptor"),v.get("count"))
-          walk(d.get("facets"))
-          # rate test: 40 requests at 1s pacing on wd5
-          for i in range(40):
-              r=post("regions.wd5.myworkdayjobs.com","regions","Regions_Careers",{"appliedFacets":{},"limit":20,"offset":i*20,"searchText":""})
-              print("RATE",i,round(time.time()),r.status_code,r.headers.get("Retry-After"))
-              if r.status_code!=200: print("BODY",r.text[:200])
-              time.sleep(1)
-          for host,ten,site in [("wf.wd1.myworkdayjobs.com","wf","WellsFargoJobs"),("wd1.myworkdaysite.com","wf","WellsFargoJobs"),("invesco.wd1.myworkdayjobs.com","invesco","IVZ")]:
-              try:
-                  r=post(host,ten,site,{"appliedFacets":{},"limit":1,"offset":0,"searchText":""}); print("TRY",host,site,r.status_code,r.text[:100])
-              except Exception as e: print("TRY",host,site,"ERR",e)
-          for u in ["https://www.wellsfargojobs.com/en/jobs/","https://careers.invesco.com/","https://www.invesco.com/corporate/en/careers.html"]:
-              try:
-                  r=s.get(u,timeout=20); import re
-                  print("PAGE",u,r.status_code,set(re.findall(r"[a-z0-9]+\.wd\d+\.myworkday(?:jobs|site)\.com/[A-Za-z0-9_/-]+",r.text))|set(re.findall(r"(?:myworkdaysite|oraclecloud|eightfold|phenom|icims|successfactors|taleo)[^\"' ]{0,60}",r.text)) )
-              except Exception as e: print("PAGE",u,"ERR",e)
+          ip=s.get("https://api.ipify.org",timeout=10).text
+          out=[]
+          for host,ten,site in [("truist.wd1.myworkdayjobs.com","truist","Careers"),("regions.wd5.myworkdayjobs.com","regions","Regions_Careers"),("pru.wd5.myworkdayjobs.com","pru","Careers")]:
+              r=s.post(f"https://{host}/wday/cxs/{ten}/{site}/jobs",json={"appliedFacets":{},"limit":1,"offset":0,"searchText":""},headers={"Accept":"application/json","Content-Type":"application/json"},timeout=20)
+              out.append(f"{ten}={r.status_code}")
+          print("RESULT", ip, " ".join(out))
           PY
