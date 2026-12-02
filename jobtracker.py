@@ -341,7 +341,13 @@ def discover(company):
         return None  # out of time; try this company on the next run
     feeds = []
     for h in company["hints"]:
-        if h.startswith("jibe:"):
+        if h.startswith("links:"):
+            # links:<careers page>@<where the jobs are> -- for small firms that list openings as plain links
+            page, _, where = h[len("links:"):].partition("@")
+            f = {"type": "links", "page": page.strip(), "where": where.strip()}
+            if verify(f):
+                feeds.append(f)
+        elif h.startswith("jibe:"):
             f = {"type": "jibe", "base": h[len("jibe:"):].strip().rstrip("/")}
             if verify(f):
                 feeds.append(f)
@@ -357,7 +363,7 @@ def discover(company):
             f = feed_from_url(h)
             if f and verify(f):
                 feeds.append(f)
-    hint_slugs = [h for h in company["hints"] if not h.startswith(("http", "phenom:", "paylocity:", "jibe:")) and len(h) >= 3]
+    hint_slugs = [h for h in company["hints"] if not h.startswith(("http", "phenom:", "paylocity:", "jibe:", "links:")) and len(h) >= 3]
     if not feeds:
         for slug in hint_slugs:
             feeds += probe_slug(slug, company["name"])
@@ -429,6 +435,8 @@ def feed_label(f):
         return f"iCIMS ({f['host']})"
     if t == "jibe":
         return f"Career site ({f['base']})"
+    if t == "links":
+        return f"Careers page ({f['page']})"
     return f"{t.capitalize()} ({f['slug']})"
 
 
@@ -533,6 +541,20 @@ def fetch_feed(feed):
             return icims_fetch(feed)
         if t == "jibe":
             return jibe_fetch(feed)
+        if t == "links":
+            r = _request("GET", feed["page"])
+            if r is None or r.status_code != 200:
+                return None
+            base = re.match(r"https?://[^/]+", r.url).group(0)
+            out, seen = [], set()
+            for href, text in re.findall(r'<a[^>]+href="([^"]*/careers?/[^"#?]+/?)"[^>]*>(.*?)</a>', r.text, re.S | re.I):
+                url = href if href.startswith("http") else base + href
+                if url in seen or url.rstrip("/").endswith(("/career", "/careers")):
+                    continue
+                seen.add(url)
+                title = strip_html(text) or url.rstrip("/").rsplit("/", 1)[-1].replace("-", " ").title()
+                out.append(job(title, feed.get("where", ""), url))
+            return out
         if t == "paylocity":
             r = _request("GET", f"https://recruiting.paylocity.com/recruiting/jobs/All/{feed['guid']}")
             if r is None or r.status_code != 200:
