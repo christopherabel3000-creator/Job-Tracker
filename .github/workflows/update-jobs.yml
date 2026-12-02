@@ -1,12 +1,12 @@
 # Checks every company's job board each morning and rebuilds the job page.
-# Runs by itself starting about 9:33 AM Eastern, all year. GitHub schedules use UTC time and sometimes skip runs
+# Runs by itself starting about 9:03 AM Eastern, all year. GitHub schedules use UTC time and sometimes skip runs
 # when GitHub is busy, so it is scheduled several times each morning; the first one at or after 9 AM Eastern does
 # the work and the later ones see today's update is done and stop. To run it right away: Actions tab, "Update jobs", "Run workflow".
 name: Update jobs
 
 on:
   schedule:
-    - cron: "33 13,14,15,16,17,18 * * *"
+    - cron: "3 13,14,15,16,17,18 * * *"
   workflow_dispatch:
     inputs:
       skip_search_services:
