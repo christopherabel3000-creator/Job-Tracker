@@ -899,6 +899,9 @@ def main():
         old = store.get(key, {})
         store[key] = {"title": j["title"], "company": j["company"], "where": j["where"], "url": j["url"], "posted": j.get("posted", ""),
                       "notes": j["notes"], "first_seen": old.get("first_seen") or ("start" if first_run else TODAY), "last_seen": TODAY}
+    answered_today = {name for name, st in status.items() if "matched" in st}
+    store = {k: v for k, v in store.items()
+             if k in by_key or v["company"] not in answered_today}  # its board answered and no longer lists it (or it no longer fits)
     for v in store.values():
         if v["company"] in failed_today:
             v["last_seen"] = TODAY  # its board didn't answer today, so don't treat its jobs as closed
