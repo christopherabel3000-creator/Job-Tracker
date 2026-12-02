@@ -1,12 +1,12 @@
 # Checks every company's job board each morning and rebuilds the job page.
-# Runs by itself at about 9:33 AM Eastern, all year. GitHub schedules only use UTC time, so it is set for both
-# 13:33 and 14:33 UTC, and the "Check the time" step lets only the one that lands in the 9 AM hour Eastern go ahead
-# (that handles daylight saving time). To run it right away: Actions tab, "Update jobs", "Run workflow".
+# Runs by itself starting about 9:33 AM Eastern, all year. GitHub schedules use UTC time and sometimes skip runs
+# when GitHub is busy, so it is scheduled several times each morning; the first one at or after 9 AM Eastern does
+# the work and the later ones see today's update is done and stop. To run it right away: Actions tab, "Update jobs", "Run workflow".
 name: Update jobs
 
 on:
   schedule:
-    - cron: "33 13,14 * * *"
+    - cron: "33 13,14,15,16,17,18 * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,17 +21,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
       - name: Check the time
         id: when
         run: |
-          if [ "${{ github.event_name }}" != "schedule" ] || [ "$(TZ=America/New_York date +%H)" = "09" ]; then
+          today=$(TZ=America/New_York date +%Y-%m-%d)
+          hour=$(TZ=America/New_York date +%-H)
+          if [ "${{ github.event_name }}" != "schedule" ]; then
             echo "go=yes" >> "$GITHUB_OUTPUT"
-          else
-            echo "Not 9 AM Eastern right now; the other scheduled run handles today."
+          elif [ "$hour" -lt 9 ]; then
+            echo "Before 9 AM Eastern; a later scheduled run handles today."
             echo "go=no" >> "$GITHUB_OUTPUT"
+          elif git log --since="20 hours ago" --format=%s | grep -q "Jobs for $today"; then
+            echo "Today's jobs were already updated."
+            echo "go=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=yes" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/checkout@v4
-        if: steps.when.outputs.go == 'yes'
       - uses: actions/setup-python@v5
         if: steps.when.outputs.go == 'yes'
         with:
