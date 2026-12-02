@@ -1,0 +1,19 @@
+name: Debug
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          pip install -q requests
+          python3 - <<'PY'
+          import requests, re
+          s=requests.Session(); s.headers["User-Agent"]="Mozilla/5.0 (Windows NT 10.0; Win64; x64) personal job tracker"
+          for h in ["careers-ozk.icims.com","external-firstcitizens.icims.com","careers-principal.icims.com","careers-penfed.icims.com"]:
+              r=s.get(f"https://{h}/jobs/search",params={"ss":"1","in_iframe":"1","pr":"0"},timeout=20)
+              t=r.text
+              ids=re.findall(r'/jobs/(\d+)/',t)
+              print("PAGE",h,r.status_code,r.url[:120],len(t),"ids",len(set(ids)),"cards",t.count("iCIMS_JobCardItem"),"rows",t.count("iCIMS_JobsTable"))
+              i=t.find("/jobs/"+ids[0]+"/") if ids else t.find("iCIMS_JobsTable")
+              print("SNIP",h,t[max(0,i-1200):i+800].replace("\n"," ") if i>0 else t[:1500].replace("\n"," "))
+          PY
