@@ -27,7 +27,7 @@
     "portfolio (?:associate|analyst|administrator)",
     "credit (?:analyst|associate|underwriter|officer|review)",
     "underwrit\\w*",
-    "loan (?:analyst|review|associate|underwriter|officer)",
+    "loan (?:analyst|review|associate|underwriter)",
     "lending (?:analyst|associate)",
     "commercial (?:banking |lending |real estate )?(?:analyst|associate)",
     "treasury (?:management )?(?:analyst|associate)",
@@ -151,7 +151,8 @@
     "commercial (?:real estate )?(?:deposit (?:& |and )?treasury )?banker",
     "dealer commercial",
     "treasury banker",
-    "examiner"
+    "examiner",
+    "loan officer"
   ],
   "description_must_not_contain": [
     "commission only",
