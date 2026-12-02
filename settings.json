@@ -147,7 +147,11 @@
     "experienced",
     "\\d\\d hours",
     "ai trainer",
-    "trainer"
+    "trainer",
+    "commercial (?:real estate )?(?:deposit (?:& |and )?treasury )?banker",
+    "dealer commercial",
+    "treasury banker",
+    "examiner"
   ],
   "description_must_not_contain": [
     "commission only",

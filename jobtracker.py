@@ -618,7 +618,8 @@ def phenom_fetch(feed):
             for j in jobs:
                 if not title_ok(j.get("title", ""))[0]:
                     continue
-                locs = j.get("multi_location") or [", ".join(x for x in [j.get("city"), j.get("state")] if x)]
+                main_place = ", ".join(x for x in [j.get("city"), j.get("state")] if x)
+                locs = [main_place] if main_place else (j.get("multi_location") or [])  # the job's own city first
                 url = j.get("applyUrl") or f"{feed['base']}/job/{j.get('jobId')}"
                 out[j.get("jobId") or url] = job(j.get("title"), " / ".join(locs), url, (j.get("postedDate") or "")[:10],
                                                  j.get("descriptionTeaser", ""), "remote" in (j.get("workplaceType") or "").lower())
@@ -865,6 +866,11 @@ def main():
                     found.append(j)
                     kept += 1
             status[name] = f"{len(jobs)} open jobs, {kept} matched"
+    by_feed = {json.dumps(f, sort_keys=True): status.get(name) for name, f in unique_work}
+    for c in companies:
+        for f in sources.get(c["name"], {}).get("feeds", []):
+            if c["name"] not in status and by_feed.get(json.dumps(f, sort_keys=True)):
+                status[c["name"]] = "same job board as another company on the list"
     (DATA / "sources.json").write_text(json.dumps(sources, indent=1, sort_keys=True))
 
     agg = aggregator_jobs()
