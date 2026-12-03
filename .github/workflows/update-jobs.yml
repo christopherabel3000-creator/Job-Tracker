@@ -6,7 +6,7 @@ name: Update jobs
 
 on:
   schedule:
-    - cron: "3 13,14,15,16,17,18 * * *"
+    - cron: "4 13,14,15,16,17,18 * * *"
   workflow_dispatch:
     inputs:
       skip_search_services:
