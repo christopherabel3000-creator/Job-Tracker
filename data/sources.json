@@ -1932,7 +1932,7 @@
  },
  "Principal Financial Group": {
   "checked": "2026-12-02",
-  "failures": 1,
+  "failures": 2,
   "feeds": [
    {
     "base": "https://careers.principal.com",
