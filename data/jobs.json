@@ -1,16 +1,15 @@
 {
- "711 ms smith barney llc|registered client service associate elevate experience|alpharetta ga 19 miles away": {
-  "company": "711 MS Smith Barney, LLC",
-  "first_seen": "2026-12-05",
-  "last_seen": "2026-12-05",
+ "altis|remote credit analyst for smb financing canada us|remote": {
+  "company": "Altis",
+  "first_seen": "2026-12-09",
+  "last_seen": "2026-12-09",
   "notes": [
-   "asks for 2+ years of experience",
    "link goes through JobLeads"
   ],
-  "posted": "",
-  "title": "Registered Client Service Associate: Elevate Experience",
-  "url": "https://www.jobleads.com/us/job/registered-client-service-associate-elevate-experience--alpharetta--e0ebebee2d64ec1208998312048223b10",
-  "where": "Alpharetta, GA (19 miles away)"
+  "posted": "2026-12-06",
+  "title": "Remote Credit Analyst for SMB Financing (Canada/US)",
+  "url": "https://www.jobleads.com/us/job/remote-credit-analyst-for-smb-financing-canada-us--united-states--eb086d21667805912475c51d17ef0a1ba",
+  "where": "Remote"
  },
  "bank of america|relationship banker client experience growth advocate|atlanta ga 23 miles away": {
   "company": "Bank of America",
@@ -39,7 +38,7 @@
  "bank ozk|consumer banking relationship specialist relationship banker|atlanta ga 23 miles away": {
   "company": "Bank OZK",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [
    "asks for 1+ year of experience"
   ],
@@ -51,7 +50,7 @@
  "bank ozk|consumer banking relationship specialist relationship banker|bremen ga 37 miles away": {
   "company": "Bank OZK",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [
    "asks for 1+ year of experience"
   ],
@@ -63,7 +62,7 @@
  "bank ozk|consumer banking relationship specialist relationship banker|calhoun ga 38 miles away": {
   "company": "Bank OZK",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [
    "asks for 1+ year of experience"
   ],
@@ -75,7 +74,7 @@
  "bank ozk|consumer banking relationship specialist relationship banker|canton ga 16 miles away": {
   "company": "Bank OZK",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [
    "asks for 1+ year of experience"
   ],
@@ -87,7 +86,7 @@
  "bank ozk|consumer banking relationship specialist relationship banker|cartersville ga 15 miles away": {
   "company": "Bank OZK",
   "first_seen": "2026-12-06",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [
    "asks for 1+ year of experience"
   ],
@@ -99,7 +98,7 @@
  "bank ozk|consumer banking relationship specialist relationship banker|ellijay ga 47 miles away": {
   "company": "Bank OZK",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [
    "asks for 1+ year of experience"
   ],
@@ -111,7 +110,7 @@
  "bank ozk|consumer banking relationship specialist relationship banker|roswell ga 15 miles away": {
   "company": "Bank OZK",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [
    "asks for 1+ year of experience"
   ],
@@ -123,17 +122,29 @@
  "bank ozk|model risk analyst|atlanta ga 23 miles away": {
   "company": "Bank OZK",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-01",
   "title": "Model Risk Analyst",
   "url": "https://careers-ozk.icims.com/jobs/6950/login",
   "where": "Atlanta, GA (23 miles away)"
  },
+ "banner bank|credit analyst remote wa|remote": {
+  "company": "Banner Bank",
+  "first_seen": "2026-12-09",
+  "last_seen": "2026-12-09",
+  "notes": [
+   "link goes through Learn4Good"
+  ],
+  "posted": "2026-12-06",
+  "title": "Credit Analyst; remote WA)",
+  "url": "https://www.learn4good.com/jobs/online_remote/finance/5714232063/e/",
+  "where": "Remote"
+ },
  "berkadia|commercial real estate analyst|atlanta ga 23 miles away": {
   "company": "Berkadia",
   "first_seen": "start",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2015-05-28",
   "title": "Commercial Real Estate Analyst",
@@ -143,7 +154,7 @@
  "bny|specialist client service management|atlanta ga 23 miles away": {
   "company": "BNY",
   "first_seen": "start",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-10-20",
   "title": "Specialist, Client Service Management",
@@ -177,7 +188,7 @@
  "citizens bank|investment banking analyst advisory business services|atlanta ga 23 miles away": {
   "company": "Citizens Bank",
   "first_seen": "start",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-11-18",
   "title": "Investment Banking Analyst - Advisory, Business Services",
@@ -187,21 +198,33 @@
  "citizens bank|investment banking analyst advisory essential services|atlanta ga 23 miles away": {
   "company": "Citizens Bank",
   "first_seen": "start",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-11-19",
   "title": "Investment Banking Analyst - Advisory, Essential Services",
   "url": "https://hcgn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/50536",
   "where": "Atlanta, GA (23 miles away)"
  },
+ "cooperative business services llc|cre credit analyst ii|remote": {
+  "company": "Cooperative Business Services LLC",
+  "first_seen": "2026-12-09",
+  "last_seen": "2026-12-09",
+  "notes": [
+   "link goes through Indeed"
+  ],
+  "posted": "2026-12-05",
+  "title": "CRE Credit Analyst II",
+  "url": "https://www.indeed.com/viewjob?jk=dd7344842b2e1c36",
+  "where": "Remote"
+ },
  "costco|client experience associate|marietta ga 6 miles away": {
   "company": "Costco",
   "first_seen": "2026-12-06",
-  "last_seen": "2026-12-06",
+  "last_seen": "2026-12-09",
   "notes": [
    "link goes through TalentLink Openings"
   ],
-  "posted": "",
+  "posted": "2026-12-04",
   "title": "Client Experience Associate",
   "url": "https://talentlink.nextsearchgrid.com/jobpage/r4ecafhqbc9d-5761e41849a6958c28fcd-c4e47-9c06f0",
   "where": "Marietta, GA (6 miles away)"
@@ -218,14 +241,26 @@
   "url": "https://www.jobleads.com/us/job/remote-credit-analyst-dealer-funding-compliance--united-states--eb0735ad1df4569cda9f741bb2ca219b6",
   "where": "Remote"
  },
+ "crossing hurdles|credit analyst remote|remote": {
+  "company": "Crossing Hurdles",
+  "first_seen": "2026-12-09",
+  "last_seen": "2026-12-09",
+  "notes": [
+   "link goes through JobLeads"
+  ],
+  "posted": "2026-12-04",
+  "title": "Credit Analyst | Remote",
+  "url": "https://www.jobleads.com/us/job/credit-analyst-remote--united-states--e55c1bf0993ae05ef3484b5aaa2a2e70e",
+  "where": "Remote"
+ },
  "d2b|credit analyst parabroker remote au|remote": {
   "company": "D2B",
   "first_seen": "2026-12-07",
-  "last_seen": "2026-12-07",
+  "last_seen": "2026-12-09",
   "notes": [
    "link goes through Recruit.net"
   ],
-  "posted": "",
+  "posted": "2026-12-06",
   "title": "Credit Analyst / Parabroker (Remote - AU)",
   "url": "https://www.recruit.net/job/credit-analyst-parabroker-au-jobs/4698E9A2F990A68E",
   "where": "Remote"
@@ -257,7 +292,7 @@
  "empower|client service specialist|remote": {
   "company": "Empower",
   "first_seen": "2026-12-08",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-08",
   "title": "Client Service Specialist",
@@ -288,34 +323,20 @@
   "url": "https://www.jobleads.com/us/job/retail-banking-relationship-financial-solutions-advisor--suwanee--e844f3c2ed6101a2399015778e6edef73",
   "where": "Suwanee, GA (31 miles away)"
  },
- "fleet ai|finance specialist equity research investment banking private equity|remote": {
-  "company": "Fleet AI",
-  "first_seen": "2026-12-05",
-  "last_seen": "2026-12-05",
-  "notes": [
-   "link goes through JobLeads"
-  ],
-  "posted": "",
-  "title": "Finance Specialist: Equity Research, Investment Banking & Private Equity",
-  "url": "https://www.jobleads.com/us/job/finance-specialist-equity-research-investment-banking-private-equity--united-states--e3e763ddcf3460b437e358b598466280c",
-  "where": "Remote"
- },
- "focus financial partners|hybrid client service specialist wealth advisory|atlanta ga 23 miles away": {
-  "company": "Focus Financial Partners",
-  "first_seen": "2026-12-05",
-  "last_seen": "2026-12-05",
-  "notes": [
-   "link goes through JobLeads"
-  ],
-  "posted": "",
-  "title": "Hybrid Client Service Specialist \u2014 Wealth Advisory",
-  "url": "https://www.jobleads.com/us/job/hybrid-client-service-specialist-wealth-advisory--atlanta--e86f51bb11870c0e25e03593f5ee495ea",
+ "floor decor|pricing analyst|atlanta ga 23 miles away": {
+  "company": "Floor & Decor",
+  "first_seen": "2026-12-09",
+  "last_seen": "2026-12-09",
+  "notes": [],
+  "posted": "2026-10-19",
+  "title": "Pricing Analyst",
+  "url": "https://flooranddecoroutlets.wd1.myworkdayjobs.com/FloorandDecorCareers/job/Atlanta-GA/Pricing-Analyst_R051763/apply",
   "where": "Atlanta, GA (23 miles away)"
  },
  "georgia s own credit union|relationship banker ii member experience|atlanta ga 23 miles away": {
   "company": "Georgia's Own Credit Union",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [
    "link goes through JobLeads"
   ],
@@ -336,27 +357,27 @@
   "url": "https://www.jobleads.com/us/job/strategic-financial-analyst-real-estate-logistics-atlanta--atlanta--e1d1139c5ad97bc76f5b20a63ead31975",
   "where": "Atlanta, GA (23 miles away)"
  },
+ "grasshopper bank|credit analyst portfolio management|remote": {
+  "company": "Grasshopper Bank",
+  "first_seen": "2026-12-09",
+  "last_seen": "2026-12-09",
+  "notes": [
+   "link goes through Glassdoor"
+  ],
+  "posted": "2026-12-07",
+  "title": "Credit Analyst, Portfolio Management",
+  "url": "https://www.glassdoor.com/job-listing/jv?jl=1010347543348",
+  "where": "Remote"
+ },
  "greensky|analyst financial planning analysis|atlanta ga 23 miles away": {
   "company": "GreenSky",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-09-15",
   "title": "Analyst, Financial Planning & Analysis",
   "url": "https://careers-greensky.icims.com/jobs/5189/analyst%2c-financial-planning-%26-analysis/job",
   "where": "Atlanta, GA (23 miles away)"
- },
- "hire5|remote cre analyst underwrite model package deals|remote": {
-  "company": "Hire5",
-  "first_seen": "2026-12-05",
-  "last_seen": "2026-12-05",
-  "notes": [
-   "link goes through JobLeads"
-  ],
-  "posted": "",
-  "title": "Remote CRE Analyst: Underwrite, Model & Package Deals",
-  "url": "https://www.jobleads.com/us/job/remote-cre-analyst-underwrite-model-package-deals--miami--e0fb116b8a63a4c55fbcfcc3debb0309e",
-  "where": "Remote"
  },
  "hirelane|cmbs and commercial mortgage loan credit analyst associate|remote": {
   "company": "HireLane",
@@ -399,7 +420,7 @@
  "homrich berg|associate investment operations|atlanta ga 23 miles away": {
   "company": "Homrich Berg",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-10-29",
   "title": "Associate, Investment Operations",
@@ -409,7 +430,7 @@
  "homrich berg|client service associate|atlanta ga 23 miles away": {
   "company": "Homrich Berg",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-10-15",
   "title": "Client Service Associate",
@@ -467,7 +488,7 @@
  "mercer advisors|national client service specialist|remote": {
   "company": "Mercer Advisors",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-01",
   "title": "National Client Service Specialist",
@@ -486,19 +507,6 @@
   "url": "https://www.jobleads.com/us/job/remote-loan-credit-risk-analyst-flexible-hours--united-states--ea94bd1ed2acdd32b0734ca95cb76aad4",
   "where": "Remote"
  },
- "northern trust corp|client relationship banking specialist|atlanta ga 23 miles away": {
-  "company": "Northern Trust Corp",
-  "first_seen": "2026-12-02",
-  "last_seen": "2026-12-05",
-  "notes": [
-   "asks for 2+ years of experience",
-   "link goes through JobLeads"
-  ],
-  "posted": "",
-  "title": "Client Relationship Banking Specialist",
-  "url": "https://www.jobleads.com/us/job/client-relationship-banking-specialist--atlanta--ea67f58cc618e8f4996eb5a70ca239357",
-  "where": "Atlanta, GA (23 miles away)"
- },
  "phb01 berkadia real estate advisors llc|atlanta multifamily investment analyst|atlanta ga 23 miles away": {
   "company": "PHB01 Berkadia Real Estate Advisors LLC",
   "first_seen": "2026-12-04",
@@ -514,7 +522,7 @@
  "pnc|mobile branch banker|duluth ga 27 miles away": {
   "company": "PNC",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-11-05",
   "title": "Mobile Branch Banker",
@@ -524,7 +532,7 @@
  "pnc|regional client experience associate|roswell ga 15 miles away": {
   "company": "PNC",
   "first_seen": "2026-12-08",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-03",
   "title": "Regional Client Experience Associate",
@@ -534,7 +542,7 @@
  "prudential|pgim real estate investment associate atlanta georgia|atlanta ga 23 miles away": {
   "company": "Prudential",
   "first_seen": "2026-12-04",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "",
   "title": "PGIM Real Estate, Investment Associate (Atlanta, Georgia)",
@@ -544,7 +552,7 @@
  "regions bank|capital markets operational risk analyst|atlanta ga 23 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-11-02",
   "title": "Capital Markets Operational Risk Analyst",
@@ -554,7 +562,7 @@
  "regions bank|corporate banking associate i ii materials infrastructure group|atlanta ga 23 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-11-17",
   "title": "Corporate Banking Associate I/II- Materials & Infrastructure Group",
@@ -564,29 +572,17 @@
  "regions bank|relationship banker i conyers main branch|conyers ga 42 miles away": {
   "company": "Regions Bank",
   "first_seen": "start",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-11-23",
   "title": "Relationship Banker I - Conyers Main Branch",
   "url": "https://regions.wd5.myworkdayjobs.com/Regions_Careers/job/Conyers-GA---Conyers-Main-Office-Branch-Atlanta-GA/Relationship-Banker-I---Conyers-Main-Branch_R107864/apply",
   "where": "Conyers, GA (42 miles away)"
  },
- "regions bank|relationship banker i growth incentives|norcross ga 24 miles away": {
-  "company": "Regions Bank",
-  "first_seen": "2026-12-08",
-  "last_seen": "2026-12-08",
-  "notes": [
-   "link goes through JobLeads"
-  ],
-  "posted": "2026-12-05",
-  "title": "Relationship Banker I: Growth & Incentives",
-  "url": "https://www.jobleads.com/us/job/relationship-banker-i-growth-incentives--norcross--e28cc8d9b2b2f58ea2690462c94b13e29",
-  "where": "Norcross, GA (24 miles away)"
- },
  "regions bank|relationship banker i hapeville branch|hapeville ga 28 miles away": {
   "company": "Regions Bank",
   "first_seen": "start",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-04",
   "title": "Relationship Banker I - Hapeville Branch",
@@ -596,7 +592,7 @@
  "regions bank|relationship banker i jasper branch|jasper ga 33 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-08",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-07",
   "title": "Relationship Banker I - Jasper Branch",
@@ -606,7 +602,7 @@
  "regions bank|relationship banker ii loganville branch|loganville ga 43 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-08",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-08",
   "title": "Relationship Banker II (Loganville Branch)",
@@ -616,7 +612,7 @@
  "regions bank|relationship banker ii macland branch|marietta ga 6 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-08",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-08",
   "title": "Relationship Banker II - Macland Branch",
@@ -626,7 +622,7 @@
  "regions bank|relationship banker ii midway branch|alpharetta ga 19 miles away": {
   "company": "Regions Bank",
   "first_seen": "start",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-11-30",
   "title": "Relationship Banker II - Midway Branch",
@@ -636,7 +632,7 @@
  "regions bank|relationship banker ii state bridge branch|johns creek ga 24 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-01",
   "title": "Relationship Banker II - State Bridge Branch",
@@ -646,7 +642,7 @@
  "regions bank|relationship banker ii sugar hill branch|sugar hill ga 34 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-08",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-08",
   "title": "Relationship Banker II - Sugar Hill Branch",
@@ -730,7 +726,7 @@
  "smith douglas homes|sales assistant|atlanta ga 23 miles away": {
   "company": "Smith Douglas Homes",
   "first_seen": "start",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-11-20",
   "title": "Sales Assistant",
@@ -752,7 +748,7 @@
  "southstate bank|payments technology banking associate|atlanta ga 23 miles away": {
   "company": "SouthState Bank",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-10-28",
   "title": "Payments & Technology Banking Associate",
@@ -762,7 +758,7 @@
  "southstate bank|universal banker i gainesville ga|gainesville ga 49 miles away": {
   "company": "SouthState Bank",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-11-18",
   "title": "Universal Banker I - Gainesville, GA",
@@ -772,7 +768,7 @@
  "southstate bank|universal banker ii decatur ga|decatur ga 25 miles away": {
   "company": "SouthState Bank",
   "first_seen": "2026-12-08",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-08",
   "title": "Universal Banker II - Decatur, GA",
@@ -782,7 +778,7 @@
  "southstate bank|universal banker ii marietta ga|marietta ga 6 miles away": {
   "company": "SouthState Bank",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-10-27",
   "title": "Universal Banker II - Marietta, GA",
@@ -816,7 +812,7 @@
  "synovus|client service advisor johns creek suwanee|suwanee ga 31 miles away": {
   "company": "Synovus",
   "first_seen": "start",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-10-14",
   "title": "Client Service Advisor - Johns Creek/Suwanee",
@@ -826,29 +822,17 @@
  "synovus|credit portfolio quality underwriter sm bus support analyst|atlanta ga 23 miles away": {
   "company": "Synovus",
   "first_seen": "2026-12-08",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-07",
   "title": "Credit Portfolio Quality Underwriter/Sm Bus Support Analyst",
   "url": "https://recruiting.adp.com/srccar/public/RTI.home?r=5001241650206&c=1213901&d=External&rb=PhenomPeople",
   "where": "Atlanta, GA (23 miles away)"
  },
- "synovus|investment associate financial planning client strategy|atlanta ga 23 miles away": {
-  "company": "Synovus",
-  "first_seen": "2026-12-08",
-  "last_seen": "2026-12-08",
-  "notes": [
-   "link goes through JobLeads"
-  ],
-  "posted": "2026-12-04",
-  "title": "Investment Associate: Financial Planning & Client Strategy",
-  "url": "https://www.jobleads.com/us/job/investment-associate-financial-planning-client-strategy--atlanta--e21730d5813cfc5ab5b6a281169fa8eae",
-  "where": "Atlanta, GA (23 miles away)"
- },
  "synovus|investment associate|atlanta ga 23 miles away": {
   "company": "Synovus",
   "first_seen": "start",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-11-24",
   "title": "Investment Associate",
@@ -858,7 +842,7 @@
  "synovus|structured lending analyst|atlanta ga 23 miles away": {
   "company": "Synovus",
   "first_seen": "start",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-09-15",
   "title": "Structured Lending Analyst",
@@ -893,11 +877,11 @@
  "the symicor group|credit analyst to 85k ft lauderdale fl job 2708t|remote": {
   "company": "The Symicor Group",
   "first_seen": "2026-12-04",
-  "last_seen": "2026-12-07",
+  "last_seen": "2026-12-09",
   "notes": [
    "link goes through Snagajob"
   ],
-  "posted": "",
+  "posted": "2026-12-08",
   "title": "Credit Analyst - To 85K - Ft. Lauderdale, FL - Job # 2708T",
   "url": "https://www.snagajob.com/jobs/1070532626",
   "where": "Remote"
@@ -942,7 +926,7 @@
  "truist|brokerage registered client service associate|atlanta ga 23 miles away": {
   "company": "Truist",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-11-03",
   "title": "Brokerage Registered Client Service Associate",
@@ -952,7 +936,7 @@
  "truist|grandbridge capital markets associate|atlanta ga 23 miles away": {
   "company": "Truist",
   "first_seen": "2026-12-08",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-11-16",
   "title": "Grandbridge Capital Markets Associate",
@@ -962,7 +946,7 @@
  "truist|relationship banker lawrenceville athens area|decatur ga 25 miles away": {
   "company": "Truist",
   "first_seen": "2026-12-08",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-10-28",
   "title": "Relationship Banker - Lawrenceville/Athens Area",
@@ -972,7 +956,7 @@
  "truist|wcd corporate and leverage finance associate 1|atlanta ga 23 miles away": {
   "company": "Truist",
   "first_seen": "2026-12-08",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-11-16",
   "title": "WCD Corporate and Leverage Finance Associate 1",
@@ -982,7 +966,7 @@
  "truist|wealth advisor associate|gainesville ga 49 miles away": {
   "company": "Truist",
   "first_seen": "2026-12-02",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-09-21",
   "title": "Wealth Advisor Associate",
@@ -992,23 +976,11 @@
  "truist|wholesale credit delivery wcd corporate and leverage finance associate|atlanta ga 23 miles away": {
   "company": "Truist",
   "first_seen": "2026-12-08",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-10-30",
   "title": "Wholesale Credit Delivery (WCD) Corporate and Leverage Finance Associate",
   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/WCD-Corporate-and-Leverage-Finance-Associate_R0120899/apply",
-  "where": "Atlanta, GA (23 miles away)"
- },
- "u s bank|cre credit analyst underwriting risk portfolio|atlanta ga 23 miles away": {
-  "company": "U.S. Bank",
-  "first_seen": "2026-12-08",
-  "last_seen": "2026-12-08",
-  "notes": [
-   "link goes through JobLeads"
-  ],
-  "posted": "2026-12-08",
-  "title": "CRE Credit Analyst: Underwriting, Risk & Portfolio",
-  "url": "https://www.jobleads.com/us/job/cre-credit-analyst-underwriting-risk-portfolio--atlanta--e982df3c869a26e70079fc04479d56b4e",
   "where": "Atlanta, GA (23 miles away)"
  },
  "ubs|registered client associate|atlanta ga 23 miles away": {
@@ -1060,18 +1032,6 @@
   "url": "https://bandana.com/jobs/2b120978-67fe-44e9-bb75-2ace650d031b",
   "where": "Marietta, GA (6 miles away)"
  },
- "voya financial|junior credit research analyst investment grade program|atlanta ga 23 miles away": {
-  "company": "Voya Financial",
-  "first_seen": "2026-12-05",
-  "last_seen": "2026-12-05",
-  "notes": [
-   "link goes through Talents By Vaia"
-  ],
-  "posted": "",
-  "title": "Junior Credit Research Analyst - Investment Grade Program",
-  "url": "https://talents.vaia.com/companies/voya-financial/atlanta/junior-credit-research-analyst-investment-grade-program-267916504/",
-  "where": "Atlanta, GA (23 miles away)"
- },
  "voya investment management|investment operations analyst trade risk management|atlanta ga 23 miles away": {
   "company": "Voya Investment Management",
   "first_seen": "2026-12-08",
@@ -1099,7 +1059,7 @@
  "wealthfront|client services representative|remote": {
   "company": "Wealthfront",
   "first_seen": "start",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [
    "asks for 1+ year of experience"
   ],
@@ -1111,7 +1071,7 @@
  "wells fargo|personal banker bilingual marietta|marietta ga 6 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-06",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-03",
   "title": "Personal Banker Bilingual Marietta",
@@ -1121,7 +1081,7 @@
  "wells fargo|personal banker douglasville|douglasville ga 20 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-06",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-03",
   "title": "Personal Banker Douglasville",
@@ -1131,7 +1091,7 @@
  "wells fargo|personal banker dunwoody|dunwoody ga 17 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-06",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-02",
   "title": "Personal Banker Dunwoody",
@@ -1141,7 +1101,7 @@
  "wells fargo|personal banker jefferson|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-06",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-04",
   "title": "Personal Banker Jefferson",
@@ -1151,7 +1111,7 @@
  "wells fargo|personal banker north central georgia district|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-06",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [
    "listed at several locations"
   ],
@@ -1163,7 +1123,7 @@
  "wells fargo|personal banker northwest georgia|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-06",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [
    "listed at several locations"
   ],
@@ -1175,7 +1135,7 @@
  "wells fargo|personal banker pooler ga|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-06",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-02",
   "title": "Personal Banker Pooler GA",
@@ -1185,7 +1145,7 @@
  "wells fargo|personal banker south east atlanta|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-06",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [
    "listed at several locations"
   ],
@@ -1197,7 +1157,7 @@
  "wells fargo|personal banker south east metro district|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-06",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [
    "listed at several locations"
   ],
@@ -1209,7 +1169,7 @@
  "wells fargo|personal banker steve reynolds|duluth ga 27 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-06",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-02",
   "title": "Personal Banker Steve Reynolds",
@@ -1219,7 +1179,7 @@
  "wells fargo|personal banker village at east lake|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-06",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-02",
   "title": "Personal Banker Village at East Lake",
@@ -1229,7 +1189,7 @@
  "wells fargo|personal banker winder|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-06",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-04",
   "title": "Personal Banker Winder",
@@ -1239,7 +1199,7 @@
  "wells fargo|relationship banker east lake|marietta ga 6 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-06",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [],
   "posted": "2026-12-04",
   "title": "Relationship Banker East Lake",
@@ -1249,7 +1209,7 @@
  "wells fargo|roving personal banker northwest ga|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-06",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [
    "listed at several locations"
   ],
@@ -1261,7 +1221,7 @@
  "wells fargo|roving personal banker roving west ga|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-06",
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-09",
   "notes": [
    "listed at several locations"
   ],
