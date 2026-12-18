@@ -4,19 +4,18 @@ Reading 116 job boards
   jpmc.fa.oraclecloud.com answered 302: '<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252"><meta name="description" content="____This_pod_is_enabled_curren'
   jpmc.fa.oraclecloud.com answered 302: '<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252"><meta name="description" content="____This_pod_is_enabled_curren'
   Workday (wd1) is refusing requests right now; skipping its boards until the next run
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd1) is refusing requests right now; skipping its boards until the next run
+  careers-renasant.icims.com failed: ConnectionError
   Workday (wd1) is refusing requests right now; skipping its boards until the next run
   Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  jobs-trustmark.icims.com failed: ConnectionError
   Workday (wd5) is refusing requests right now; skipping its boards until the next run
   Workday (wd1) is refusing requests right now; skipping its boards until the next run
+  uscareers-msci.icims.com answered 504: '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">\n<HTML><HEAD><META HTTP-EQUIV="Content-Type" CON'
+  careers-penfed.icims.com failed: ConnectionError
   Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd501) is refusing requests right now; skipping its boards until the next run
-  Workday (wd1) is refusing requests right now; skipping its boards until the next run
-  Workday (wd503) is refusing requests right now; skipping its boards until the next run
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
-JSearch: 47 jobs from 6 searches
-Matched 54 jobs (17 from job search services)
+  careers-captrust.icims.com failed: ConnectionError
+  careers-baycenter.icims.com failed: ConnectionError
+  careers-cobbemc.icims.com failed: ConnectionError
+  careers-greensky.icims.com answered 504: '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">\n<HTML><HEAD><META HTTP-EQUIV="Content-Type" CON'
+JSearch: 14 jobs from 6 searches
+Matched 44 jobs (4 from job search services)
