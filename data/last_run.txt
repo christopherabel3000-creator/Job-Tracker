@@ -1,20 +1,19 @@
 Looking for job boards for 0 companies
 Reading 116 job boards
-  careers-renasant.icims.com answered 504: '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">\n<HTML><HEAD><META HTTP-EQUIV="Content-Type" CON'
+  Workday (wd1) is refusing requests right now; skipping its boards until the next run
+  Workday (wd1) is refusing requests right now; skipping its boards until the next run
+  Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  careers-captrust.icims.com answered 504: '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">\n<HTML><HEAD><META HTTP-EQUIV="Content-Type" CON'
+  Workday (wd1) is refusing requests right now; skipping its boards until the next run
+  careers-renasant.icims.com failed: ConnectionError
   jobs-trustmark.icims.com answered 504: '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">\n<HTML><HEAD><META HTTP-EQUIV="Content-Type" CON'
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd1) is refusing requests right now; skipping its boards until the next run
-  Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd1) is refusing requests right now; skipping its boards until the next run
   uscareers-msci.icims.com answered 504: '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">\n<HTML><HEAD><META HTTP-EQUIV="Content-Type" CON'
-  Workday (wd1) is refusing requests right now; skipping its boards until the next run
   careers-penfed.icims.com failed: ConnectionError
-  careers-captrust.icims.com failed: ConnectionError
   Workday (wd5) is refusing requests right now; skipping its boards until the next run
-  Workday (wd1) is refusing requests right now; skipping its boards until the next run
+  Workday (wd501) is refusing requests right now; skipping its boards until the next run
   careers-cobbemc.icims.com answered 504: '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">\n<HTML><HEAD><META HTTP-EQUIV="Content-Type" CON'
-  Workday (wd503) is refusing requests right now; skipping its boards until the next run
   careers-greensky.icims.com answered 504: '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">\n<HTML><HEAD><META HTTP-EQUIV="Content-Type" CON'
   careers-baycenter.icims.com failed: ConnectionError
-JSearch: 32 jobs from 6 searches
-Matched 49 jobs (11 from job search services)
+JSearch: 14 jobs from 6 searches
+Matched 45 jobs (7 from job search services)
