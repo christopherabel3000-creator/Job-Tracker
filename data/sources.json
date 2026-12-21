@@ -239,7 +239,7 @@
  },
  "Bank OZK": {
   "checked": "2026-12-02",
-  "failures": 3,
+  "failures": 4,
   "feeds": [
    {
     "base": "https://careers.ozk.com",
@@ -409,7 +409,7 @@
  },
  "CAPTRUST": {
   "checked": "2026-12-02",
-  "failures": 3,
+  "failures": 4,
   "feeds": [
    {
     "host": "careers-captrust.icims.com",
@@ -549,7 +549,7 @@
  },
  "Chick-fil-A": {
   "checked": "2026-12-09",
-  "failures": 3,
+  "failures": 4,
   "feeds": [
    {
     "host": "careers-baycenter.icims.com",
@@ -613,7 +613,7 @@
  },
  "Cobb EMC": {
   "checked": "2026-12-02",
-  "failures": 3,
+  "failures": 4,
   "feeds": [
    {
     "host": "careers-cobbemc.icims.com",
@@ -905,7 +905,7 @@
  },
  "First Citizens Bank": {
   "checked": "2026-12-02",
-  "failures": 3,
+  "failures": 4,
   "feeds": [
    {
     "base": "https://firstcitizens.jibeapply.com",
@@ -1079,7 +1079,7 @@
  },
  "GreenSky": {
   "checked": "2026-12-02",
-  "failures": 3,
+  "failures": 4,
   "feeds": [
    {
     "host": "careers-greensky.icims.com",
@@ -1452,7 +1452,7 @@
  },
  "MSCI": {
   "checked": "2026-12-02",
-  "failures": 3,
+  "failures": 4,
   "feeds": [
    {
     "host": "uscareers-msci.icims.com",
@@ -1533,7 +1533,7 @@
  },
  "Meritage Homes": {
   "checked": "2026-12-02",
-  "failures": 3,
+  "failures": 4,
   "feeds": [
    {
     "base": "https://careers.meritagehomes.com",
@@ -1842,7 +1842,7 @@
  },
  "PenFed Credit Union": {
   "checked": "2026-12-02",
-  "failures": 3,
+  "failures": 4,
   "feeds": [
    {
     "host": "careers-penfed.icims.com",
@@ -1942,7 +1942,7 @@
  },
  "Principal Financial Group": {
   "checked": "2026-12-02",
-  "failures": 3,
+  "failures": 4,
   "feeds": [
    {
     "base": "https://careers.principal.com",
@@ -2031,7 +2031,7 @@
  },
  "Renasant Bank": {
   "checked": "2026-12-02",
-  "failures": 3,
+  "failures": 4,
   "feeds": [
    {
     "host": "careers-renasant.icims.com",
@@ -2389,7 +2389,7 @@
  },
  "Trustmark": {
   "checked": "2026-12-02",
-  "failures": 3,
+  "failures": 4,
   "feeds": [
    {
     "host": "jobs-trustmark.icims.com",
