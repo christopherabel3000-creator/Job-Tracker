@@ -238,14 +238,9 @@
   "hint_key": "balentine|balentine.com"
  },
  "Bank OZK": {
-  "checked": "2026-12-02",
-  "failures": 4,
-  "feeds": [
-   {
-    "base": "https://careers.ozk.com",
-    "type": "jibe"
-   }
-  ],
+  "checked": "2000-01-01",
+  "failures": 5,
+  "feeds": [],
   "hint_key": "jibe:https://careers.ozk.com|ozk.com"
  },
  "Bank of America": {
@@ -408,14 +403,9 @@
   "hint_key": "cais|caisgroup.com"
  },
  "CAPTRUST": {
-  "checked": "2026-12-02",
-  "failures": 4,
-  "feeds": [
-   {
-    "host": "careers-captrust.icims.com",
-    "type": "icims"
-   }
-  ],
+  "checked": "2000-01-01",
+  "failures": 5,
+  "feeds": [],
   "hint_key": "https://careers-captrust.icims.com|captrust.com"
  },
  "CBRE": {
@@ -548,14 +538,9 @@
   "hint_key": "schwab|schwab.com"
  },
  "Chick-fil-A": {
-  "checked": "2026-12-09",
-  "failures": 4,
-  "feeds": [
-   {
-    "host": "careers-baycenter.icims.com",
-    "type": "icims"
-   }
-  ],
+  "checked": "2000-01-01",
+  "failures": 5,
+  "feeds": [],
   "hint_key": "chickfila|cfa|chick-fil-a.com"
  },
  "Chime": {
@@ -612,14 +597,9 @@
   "hint_key": "citizens|citizensbank.com"
  },
  "Cobb EMC": {
-  "checked": "2026-12-02",
-  "failures": 4,
-  "feeds": [
-   {
-    "host": "careers-cobbemc.icims.com",
-    "type": "icims"
-   }
-  ],
+  "checked": "2000-01-01",
+  "failures": 5,
+  "feeds": [],
   "hint_key": "https://careers-cobbemc.icims.com|cobbemc.com"
  },
  "Coca-Cola": {
@@ -904,14 +884,9 @@
   "hint_key": "fifththird|53|53.com"
  },
  "First Citizens Bank": {
-  "checked": "2026-12-02",
-  "failures": 4,
-  "feeds": [
-   {
-    "base": "https://firstcitizens.jibeapply.com",
-    "type": "jibe"
-   }
-  ],
+  "checked": "2000-01-01",
+  "failures": 5,
+  "feeds": [],
   "hint_key": "jibe:https://firstcitizens.jibeapply.com|firstcitizens.com"
  },
  "First Horizon": {
@@ -1078,14 +1053,9 @@
   "hint_key": "gray|graytv|gray.tv"
  },
  "GreenSky": {
-  "checked": "2026-12-02",
-  "failures": 4,
-  "feeds": [
-   {
-    "host": "careers-greensky.icims.com",
-    "type": "icims"
-   }
-  ],
+  "checked": "2000-01-01",
+  "failures": 5,
+  "feeds": [],
   "hint_key": "https://careers-greensky.icims.com|greensky.com"
  },
  "Greenlight": {
@@ -1451,14 +1421,9 @@
   "hint_key": "lument|lument.com"
  },
  "MSCI": {
-  "checked": "2026-12-02",
-  "failures": 4,
-  "feeds": [
-   {
-    "host": "uscareers-msci.icims.com",
-    "type": "icims"
-   }
-  ],
+  "checked": "2000-01-01",
+  "failures": 5,
+  "feeds": [],
   "hint_key": "https://uscareers-msci.icims.com|msci.com"
  },
  "Main Street Capital": {
@@ -1532,14 +1497,9 @@
   "hint_key": "mercury|mercury.com"
  },
  "Meritage Homes": {
-  "checked": "2026-12-02",
-  "failures": 4,
-  "feeds": [
-   {
-    "base": "https://careers.meritagehomes.com",
-    "type": "jibe"
-   }
-  ],
+  "checked": "2000-01-01",
+  "failures": 5,
+  "feeds": [],
   "hint_key": "jibe:https://careers.meritagehomes.com|meritagehomes.com"
  },
  "Merrill Lynch": {
@@ -1841,14 +1801,9 @@
   "hint_key": "peachtreegroup|peachtree|peachtreegroup.com"
  },
  "PenFed Credit Union": {
-  "checked": "2026-12-02",
-  "failures": 4,
-  "feeds": [
-   {
-    "host": "careers-penfed.icims.com",
-    "type": "icims"
-   }
-  ],
+  "checked": "2000-01-01",
+  "failures": 5,
+  "feeds": [],
   "hint_key": "penfed|penfed.org"
  },
  "Percent": {
@@ -1941,14 +1896,9 @@
   "hint_key": "primerica|primerica.com"
  },
  "Principal Financial Group": {
-  "checked": "2026-12-02",
-  "failures": 4,
-  "feeds": [
-   {
-    "base": "https://careers.principal.com",
-    "type": "jibe"
-   }
-  ],
+  "checked": "2000-01-01",
+  "failures": 5,
+  "feeds": [],
   "hint_key": "jibe:https://careers.principal.com|principal.com"
  },
  "Prudential": {
@@ -2030,14 +1980,9 @@
   "hint_key": "phenom:https://careers.regions.com/us/en|regions.com"
  },
  "Renasant Bank": {
-  "checked": "2026-12-02",
-  "failures": 4,
-  "feeds": [
-   {
-    "host": "careers-renasant.icims.com",
-    "type": "icims"
-   }
-  ],
+  "checked": "2000-01-01",
+  "failures": 5,
+  "feeds": [],
   "hint_key": "https://careers-renasant.icims.com|renasantbank.com"
  },
  "Repay": {
@@ -2388,14 +2333,9 @@
   "hint_key": "phenom:https://careers.truist.com/us/en|truist.com"
  },
  "Trustmark": {
-  "checked": "2026-12-02",
-  "failures": 4,
-  "feeds": [
-   {
-    "host": "jobs-trustmark.icims.com",
-    "type": "icims"
-   }
-  ],
+  "checked": "2000-01-01",
+  "failures": 5,
+  "feeds": [],
   "hint_key": "https://jobs-trustmark.icims.com|trustmark.com"
  },
  "Tutterow Group": {
