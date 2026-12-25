@@ -1226,7 +1226,7 @@
  },
  "JPMorgan Chase": {
   "checked": "2026-12-01",
-  "failures": 1,
+  "failures": 2,
   "feeds": [
    {
     "host": "jpmc.fa.oraclecloud.com",
