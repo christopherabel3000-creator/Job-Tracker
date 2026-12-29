@@ -1,7 +1,14 @@
 Looking for job boards for 0 companies
 Reading 105 job boards
   Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  Workday (wd5) is refusing requests right now; skipping its boards until the next run
   Workday (wd1) is refusing requests right now; skipping its boards until the next run
   Workday (wd1) is refusing requests right now; skipping its boards until the next run
-JSearch: 32 jobs from 6 searches
-Matched 82 jobs (12 from job search services)
+  Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  Workday (wd1) is refusing requests right now; skipping its boards until the next run
+  Workday (wd1) is refusing requests right now; skipping its boards until the next run
+  Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  Workday (wd5) is refusing requests right now; skipping its boards until the next run
+  Workday (wd5) is refusing requests right now; skipping its boards until the next run
+JSearch: 15 jobs from 6 searches
+Matched 47 jobs (7 from job search services)
