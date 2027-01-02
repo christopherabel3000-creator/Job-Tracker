@@ -11,18 +11,6 @@
   "url": "https://talents.vaia.com/companies/alignerr-corp/remote-financial-analyst-shape-ais-understanding-of-finance-287696408/",
   "where": "Remote"
  },
- "bank of america|relationship banker atlanta northeast market|atlanta ga 23 miles away": {
-  "company": "Bank of America",
-  "first_seen": "2026-12-29",
-  "last_seen": "2026-12-29",
-  "notes": [
-   "link goes through Bank Of America Careers"
-  ],
-  "posted": "2026-12-27",
-  "title": "Relationship Banker - Atlanta Northeast Market",
-  "url": "https://careers.bankofamerica.com/en-us/job-detail/26047214/relationship-banker-atlanta-northeast-market-multiple-locations",
-  "where": "Atlanta, GA (23 miles away)"
- },
  "bank of america|relationship banker atlanta northeast market|stone mountain ga 30 miles away": {
   "company": "Bank of America",
   "first_seen": "2026-12-29",
@@ -62,7 +50,7 @@
  "berkadia|commercial real estate analyst|atlanta ga 23 miles away": {
   "company": "Berkadia",
   "first_seen": "start",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2015-05-28",
   "title": "Commercial Real Estate Analyst",
@@ -97,12 +85,24 @@
  "citizens bank|investment banking analyst advisory business services|atlanta ga 23 miles away": {
   "company": "Citizens Bank",
   "first_seen": "start",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-11-18",
   "title": "Investment Banking Analyst - Advisory, Business Services",
   "url": "https://hcgn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/49432",
   "where": "Atlanta, GA (23 miles away)"
+ },
+ "employer com|credit analyst remote fully remote|remote": {
+  "company": "Employer.com",
+  "first_seen": "2027-01-02",
+  "last_seen": "2027-01-02",
+  "notes": [
+   "link goes through Learn4Good"
+  ],
+  "posted": "2026-12-30",
+  "title": "Credit Analyst Remote); Fully Remote",
+  "url": "https://www.learn4good.com/jobs/online_remote/finance/5769979908/e/",
+  "where": "Remote"
  },
  "extravs|remote commercial credit analyst fuel local business growth|remote": {
   "company": "Extravs",
@@ -127,18 +127,6 @@
   "title": "Credit Underwriter - Corporate AgFinance 30043",
   "url": "https://www.jobilize.com/job/us-ga-lawrenceville-credit-underwriter-corporate-agfinance-30043-farmer",
   "where": "Lawrenceville, GA (36 miles away)"
- },
- "fifth third bank|financial relationship banker client solutions advisor|riverdale ga 33 miles away": {
-  "company": "Fifth Third Bank",
-  "first_seen": "2026-12-29",
-  "last_seen": "2026-12-29",
-  "notes": [
-   "link goes through Talents By Vaia"
-  ],
-  "posted": "2026-12-27",
-  "title": "Financial Relationship Banker & Client Solutions Advisor",
-  "url": "https://talents.vaia.com/companies/fifth-third-bank/riverdale/financial-relationship-banker-client-solutions-advisor-287293555/",
-  "where": "Riverdale, GA (33 miles away)"
  },
  "first horizon bank|relationship banker|woodstock ga 8 miles away": {
   "company": "First Horizon Bank",
@@ -181,7 +169,7 @@
  "floor decor|pricing analyst|atlanta ga 23 miles away": {
   "company": "Floor & Decor",
   "first_seen": "2027-01-01",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-10-19",
   "title": "Pricing Analyst",
@@ -191,7 +179,7 @@
  "georgia s own credit union|universal banker ii|fayetteville ga 41 miles away": {
   "company": "Georgia's Own Credit Union",
   "first_seen": "2026-12-15",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-21",
   "title": "Universal Banker II",
@@ -201,7 +189,7 @@
  "georgia s own credit union|universal banker ii|marietta ga 6 miles away": {
   "company": "Georgia's Own Credit Union",
   "first_seen": "2026-12-15",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-21",
   "title": "Universal Banker II",
@@ -211,7 +199,7 @@
  "georgia s own credit union|universal banker i|alpharetta ga 19 miles away": {
   "company": "Georgia's Own Credit Union",
   "first_seen": "2026-12-15",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-21",
   "title": "Universal Banker I",
@@ -221,7 +209,7 @@
  "georgia s own credit union|universal banker i|buford ga 36 miles away": {
   "company": "Georgia's Own Credit Union",
   "first_seen": "2026-12-15",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-04",
   "title": "Universal Banker I",
@@ -231,7 +219,7 @@
  "georgia s own credit union|universal banker i|conyers ga 42 miles away": {
   "company": "Georgia's Own Credit Union",
   "first_seen": "2026-12-15",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-21",
   "title": "Universal Banker I",
@@ -241,7 +229,7 @@
  "georgia s own credit union|universal banker i|fayetteville ga 41 miles away": {
   "company": "Georgia's Own Credit Union",
   "first_seen": "2026-12-15",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-21",
   "title": "Universal Banker I",
@@ -251,7 +239,7 @@
  "georgia s own credit union|universal banker i|marietta ga 6 miles away": {
   "company": "Georgia's Own Credit Union",
   "first_seen": "2026-12-15",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-21",
   "title": "Universal Banker I",
@@ -261,7 +249,7 @@
  "georgia s own credit union|universal banker i|morrow ga 34 miles away": {
   "company": "Georgia's Own Credit Union",
   "first_seen": "2026-12-15",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-21",
   "title": "Universal Banker I",
@@ -271,7 +259,7 @@
  "georgia s own credit union|universal banker i|roswell ga 15 miles away": {
   "company": "Georgia's Own Credit Union",
   "first_seen": "2026-12-15",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-21",
   "title": "Universal Banker I",
@@ -281,7 +269,7 @@
  "georgia s own credit union|universal banker i|smyrna ga 11 miles away": {
   "company": "Georgia's Own Credit Union",
   "first_seen": "2027-01-01",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-30",
   "title": "Universal Banker I",
@@ -291,7 +279,7 @@
  "georgia s own credit union|universal banker|atlanta ga 23 miles away": {
   "company": "Georgia's Own Credit Union",
   "first_seen": "2026-12-28",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [
    "listed at several locations"
   ],
@@ -299,18 +287,6 @@
   "title": "Universal Banker",
   "url": "https://georgiasown.wd1.myworkdayjobs.com/en-US/GeorgiasOwnCareers/job/Atlanta-Georgia/Universal-Banker_R-101435",
   "where": "Atlanta, GA (23 miles away)"
- },
- "hometrust bancshares inc|universal banker customer financial solutions specialist|alpharetta ga 19 miles away": {
-  "company": "HomeTrust Bancshares, Inc.",
-  "first_seen": "2026-12-29",
-  "last_seen": "2026-12-29",
-  "notes": [
-   "link goes through JobLeads"
-  ],
-  "posted": "2026-12-22",
-  "title": "Universal Banker & Customer Financial Solutions Specialist",
-  "url": "https://www.jobleads.com/us/job/universal-banker-customer-financial-solutions-specialist--alpharetta--e34d4fb397705aeeec6d93945414c6c28",
-  "where": "Alpharetta, GA (19 miles away)"
  },
  "img voya investment management llc|im entry level analyst program|remote": {
   "company": "IMG Voya Investment Management LLC",
@@ -322,6 +298,56 @@
   "posted": "2026-12-30",
   "title": "IM Entry Level Analyst Program",
   "url": "https://us.trabajo.org/job-5381-4747ee29ac0a56075dac9c3bb7037dc8",
+  "where": "Remote"
+ },
+ "jobfern|credit analyst ii structured finance|remote": {
+  "company": "Jobfern",
+  "first_seen": "2027-01-02",
+  "last_seen": "2027-01-02",
+  "notes": [
+   "link goes through Jobfern"
+  ],
+  "posted": "2027-01-02",
+  "title": "Credit Analyst II - Structured Finance",
+  "url": "https://1812.7s.ct.ws/job/credit-analyst-ii-structured-finance-150cfca1",
+  "where": "Remote"
+ },
+ "jobfern|investment analyst acquisitions asset management portfolio analytics remote latam preferred|remote": {
+  "company": "Jobfern",
+  "first_seen": "2027-01-02",
+  "last_seen": "2027-01-02",
+  "notes": [
+   "link goes through Jobfern"
+  ],
+  "posted": "2026-12-31",
+  "title": "Investment Analyst \u2013 Acquisitions, Asset Management & Portfolio Analytics (remote, LATAM preferred)",
+  "url": "https://1812.7s.ct.ws/job/investment-analyst-acquisitions-asset-management-portfolio-analytics-remote-latam-preferred-7",
+  "where": "Remote"
+ },
+ "jobfern|investment analyst private debt|remote": {
+  "company": "Jobfern",
+  "first_seen": "2027-01-02",
+  "last_seen": "2027-01-02",
+  "notes": [
+   "asks for 2+ years of experience",
+   "link goes through Jobfern"
+  ],
+  "posted": "2026-12-29",
+  "title": "Investment Analyst, Private Debt",
+  "url": "https://1812.7s.ct.ws/job/investment-analyst-private-debt",
+  "where": "Remote"
+ },
+ "jobfern|remote credit analyst|remote": {
+  "company": "Jobfern",
+  "first_seen": "2027-01-02",
+  "last_seen": "2027-01-02",
+  "notes": [
+   "asks for 1+ year of experience",
+   "link goes through Jobfern"
+  ],
+  "posted": "2026-12-31",
+  "title": "Remote Credit Analyst",
+  "url": "https://1812.7s.ct.ws/job/remote-credit-analyst-c25c51ab",
   "where": "Remote"
  },
  "jobot|office coordinator client service associate|atlanta ga 23 miles away": {
@@ -339,7 +365,7 @@
  "keybank|commercial analyst|remote": {
   "company": "KeyBank",
   "first_seen": "2027-01-01",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-30",
   "title": "Commercial Analyst",
@@ -361,17 +387,37 @@
  "pnc|bilingual spanish personal banker|atlanta ga 23 miles away": {
   "company": "PNC",
   "first_seen": "2026-12-11",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-11-23",
   "title": "Bilingual Spanish - Personal Banker",
   "url": "https://pnc.wd5.myworkdayjobs.com/External/job/GA---Atlanta-30324/Bilingual-Spanish---Personal-Banker_R241673-1/apply",
   "where": "Atlanta, GA (23 miles away)"
  },
+ "pnc|personal banker duluth station|duluth ga 27 miles away": {
+  "company": "PNC",
+  "first_seen": "2027-01-02",
+  "last_seen": "2027-01-02",
+  "notes": [],
+  "posted": "2026-11-23",
+  "title": "Personal Banker - Duluth Station",
+  "url": "https://pnc.wd5.myworkdayjobs.com/External/job/GA---Duluth-30096/Personal-Banker---Duluth-Station_R241524-2/apply",
+  "where": "Duluth, GA (27 miles away)"
+ },
+ "pnc|personal banker|smyrna ga 11 miles away": {
+  "company": "PNC",
+  "first_seen": "2027-01-02",
+  "last_seen": "2027-01-02",
+  "notes": [],
+  "posted": "2026-12-01",
+  "title": "Personal Banker",
+  "url": "https://pnc.wd5.myworkdayjobs.com/External/job/GA---Smyrna/Personal-Banker_R241992-1/apply",
+  "where": "Smyrna, GA (11 miles away)"
+ },
  "pnc|personal banker|stone mountain ga 30 miles away": {
   "company": "PNC",
   "first_seen": "2026-12-14",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-11-24",
   "title": "Personal Banker",
@@ -381,7 +427,7 @@
  "pnc|personal banker|woodstock ga 8 miles away": {
   "company": "PNC",
   "first_seen": "2026-12-18",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-11-24",
   "title": "Personal Banker",
@@ -391,7 +437,7 @@
  "pnc|relationship banker business specialist|atlanta ga 23 miles away": {
   "company": "PNC",
   "first_seen": "2026-12-27",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-01",
   "title": "Relationship Banker Business Specialist",
@@ -401,7 +447,7 @@
  "prudential|pgim real estate investment associate atlanta georgia|atlanta ga 23 miles away": {
   "company": "Prudential",
   "first_seen": "2026-12-28",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "",
   "title": "PGIM Real Estate, Investment Associate (Atlanta, Georgia)",
@@ -411,7 +457,7 @@
  "regions bank|capital markets operational risk analyst|atlanta ga 23 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-02",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-11-02",
   "title": "Capital Markets Operational Risk Analyst",
@@ -421,7 +467,7 @@
  "regions bank|corporate banking associate i ii materials infrastructure group|atlanta ga 23 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-02",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-11-17",
   "title": "Corporate Banking Associate I/II- Materials & Infrastructure Group",
@@ -431,7 +477,7 @@
  "regions bank|relationship banker i ansley mall branch|atlanta ga 23 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-31",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-30",
   "title": "Relationship Banker I - Ansley Mall Branch",
@@ -441,7 +487,7 @@
  "regions bank|relationship banker i cedartown branch|cedartown ga 37 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-29",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-28",
   "title": "Relationship Banker I - Cedartown Branch",
@@ -451,7 +497,7 @@
  "regions bank|relationship banker i hapeville branch|hapeville ga 28 miles away": {
   "company": "Regions Bank",
   "first_seen": "start",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-04",
   "title": "Relationship Banker I - Hapeville Branch",
@@ -461,7 +507,7 @@
  "regions bank|relationship banker i jasper branch|jasper ga 33 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-08",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-07",
   "title": "Relationship Banker I - Jasper Branch",
@@ -471,7 +517,7 @@
  "regions bank|relationship banker i lavista northlake branch|tucker ga 26 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-22",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-21",
   "title": "Relationship Banker I - Lavista-Northlake Branch",
@@ -481,7 +527,7 @@
  "regions bank|relationship banker i peachtree city branch|peachtree city ga 43 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-16",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-15",
   "title": "Relationship Banker I - Peachtree City Branch",
@@ -491,7 +537,7 @@
  "regions bank|relationship banker i shiloh branch|kennesaw ga 0 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-22",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-21",
   "title": "Relationship Banker I - Shiloh Branch",
@@ -501,7 +547,7 @@
  "regions bank|relationship banker ii friendship springs branch|flowery branch ga 41 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-15",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-14",
   "title": "Relationship Banker II - Friendship Springs Branch",
@@ -511,7 +557,7 @@
  "regions bank|relationship banker ii loganville branch|loganville ga 43 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-08",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-08",
   "title": "Relationship Banker II (Loganville Branch)",
@@ -521,7 +567,7 @@
  "regions bank|relationship banker ii macland branch|marietta ga 6 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-08",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-08",
   "title": "Relationship Banker II - Macland Branch",
@@ -531,7 +577,7 @@
  "regions bank|relationship banker ii smyrna main branch|smyrna ga 11 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-31",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-30",
   "title": "Relationship Banker II - Smyrna Main Branch",
@@ -541,7 +587,7 @@
  "regions bank|relationship banker ii state bridge branch|johns creek ga 24 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-02",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-01",
   "title": "Relationship Banker II - State Bridge Branch",
@@ -551,7 +597,7 @@
  "regions bank|relationship banker ii sugar hill branch|sugar hill ga 34 miles away": {
   "company": "Regions Bank",
   "first_seen": "2026-12-08",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-08",
   "title": "Relationship Banker II - Sugar Hill Branch",
@@ -597,7 +643,7 @@
  "smith douglas homes|sales assistant|atlanta ga 23 miles away": {
   "company": "Smith Douglas Homes",
   "first_seen": "start",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-11-20",
   "title": "Sales Assistant",
@@ -607,7 +653,7 @@
  "smith douglas homes|sales assistant|cartersville ga 15 miles away": {
   "company": "Smith Douglas Homes",
   "first_seen": "2026-12-29",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-29",
   "title": "Sales Assistant",
@@ -617,7 +663,7 @@
  "southstate bank|float universal banker gainesville ga|gainesville ga 49 miles away": {
   "company": "SouthState Bank",
   "first_seen": "2026-12-12",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-11",
   "title": "Float Universal Banker - Gainesville, GA",
@@ -627,7 +673,7 @@
  "southstate bank|payments technology banking associate|atlanta ga 23 miles away": {
   "company": "SouthState Bank",
   "first_seen": "2026-12-02",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-10-28",
   "title": "Payments & Technology Banking Associate",
@@ -637,7 +683,7 @@
  "southstate bank|universal banker i gainesville ga|gainesville ga 49 miles away": {
   "company": "SouthState Bank",
   "first_seen": "2026-12-02",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-11-18",
   "title": "Universal Banker I - Gainesville, GA",
@@ -647,7 +693,7 @@
  "southstate bank|universal banker ii decatur ga|decatur ga 25 miles away": {
   "company": "SouthState Bank",
   "first_seen": "2026-12-08",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-08",
   "title": "Universal Banker II - Decatur, GA",
@@ -657,7 +703,7 @@
  "southstate bank|universal banker ii marietta ga|marietta ga 6 miles away": {
   "company": "SouthState Bank",
   "first_seen": "2026-12-02",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-10-27",
   "title": "Universal Banker II - Marietta, GA",
@@ -680,7 +726,7 @@
  "synovus|client service advisor johns creek suwanee|suwanee ga 31 miles away": {
   "company": "Synovus",
   "first_seen": "start",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-10-14",
   "title": "Client Service Advisor - Johns Creek/Suwanee",
@@ -690,34 +736,34 @@
  "synovus|investment associate|atlanta ga 23 miles away": {
   "company": "Synovus",
   "first_seen": "start",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-11-24",
   "title": "Investment Associate",
   "url": "https://recruiting.adp.com/srccar/public/RTI.home?r=5001240144906&c=1213901&d=External&rb=PhenomPeople",
   "where": "Atlanta, GA (23 miles away)"
  },
- "synovus|investment operations leader securities derivatives|atlanta ga 23 miles away": {
-  "company": "Synovus",
-  "first_seen": "2027-01-01",
-  "last_seen": "2027-01-01",
-  "notes": [
-   "link goes through JobLeads"
-  ],
-  "posted": "2026-12-30",
-  "title": "Investment Operations Leader, Securities & Derivatives",
-  "url": "https://www.jobleads.com/us/job/investment-operations-leader-securities-derivatives--atlanta--e702ae4af4898952b2f1303b4e0978496",
-  "where": "Atlanta, GA (23 miles away)"
- },
  "synovus|structured lending analyst|atlanta ga 23 miles away": {
   "company": "Synovus",
   "first_seen": "start",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-09-15",
   "title": "Structured Lending Analyst",
   "url": "https://recruiting.adp.com/srccar/public/RTI.home?r=5001225395706&c=1213901&d=External&rb=PhenomPeople",
   "where": "Atlanta, GA (23 miles away)"
+ },
+ "taskwren|credit analyst remote wa|remote": {
+  "company": "Taskwren",
+  "first_seen": "2027-01-02",
+  "last_seen": "2027-01-02",
+  "notes": [
+   "link goes through Taskwren"
+  ],
+  "posted": "2026-12-31",
+  "title": "Credit Analyst (remote WA)",
+  "url": "https://1812dailyjobs5.remotejobs.publicvm.com/job/credit-analyst-remote-wa-ac6126a1",
+  "where": "Remote"
  },
  "the symicor group|commercial credit analyst to 80k new orleans la job 3429b full time|remote": {
   "company": "The Symicor Group",
@@ -744,22 +790,10 @@
   "url": "https://us.trabajo.org/job-28646-0c26075204a360a4aaae7f3e02bc8f53",
   "where": "Atlanta, GA (23 miles away)"
  },
- "truist financial corporation|client relationship banking specialist|acworth ga 5 miles away": {
-  "company": "Truist Financial Corporation",
-  "first_seen": "2026-12-29",
-  "last_seen": "2026-12-29",
-  "notes": [
-   "link goes through JobLeads"
-  ],
-  "posted": "2026-12-24",
-  "title": "Client Relationship Banking Specialist",
-  "url": "https://www.jobleads.com/us/job/client-relationship-banking-specialist--acworth--e961c177fc45a51d16a983a803bf5e8e4",
-  "where": "Acworth, GA (5 miles away)"
- },
  "truist|brokerage registered client service associate|alpharetta ga 19 miles away": {
   "company": "Truist",
   "first_seen": "2026-12-15",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-11-17",
   "title": "Brokerage Registered Client Service Associate",
@@ -769,7 +803,7 @@
  "truist|brokerage registered client service associate|atlanta ga 23 miles away": {
   "company": "Truist",
   "first_seen": "2026-12-02",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-11-03",
   "title": "Brokerage Registered Client Service Associate",
@@ -779,27 +813,17 @@
  "truist|securitization capital call underwriting analyst|atlanta ga 23 miles away": {
   "company": "Truist",
   "first_seen": "2026-12-18",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-11-12",
   "title": "Securitization & Capital Call Underwriting Analyst",
   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Asset-Securitization-Structuring-Analyst_R0120746/apply",
   "where": "Atlanta, GA (23 miles away)"
  },
- "truist|universal banker north dekalb|decatur ga 25 miles away": {
-  "company": "Truist",
-  "first_seen": "2027-01-01",
-  "last_seen": "2027-01-01",
-  "notes": [],
-  "posted": "2026-12-15",
-  "title": "Universal Banker - North Dekalb",
-  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Decatur-GA/Universal-Banker---North-Dekalb_R0122893-1/apply",
-  "where": "Decatur, GA (25 miles away)"
- },
  "truist|wcd corporate and leverage finance associate 1|atlanta ga 23 miles away": {
   "company": "Truist",
   "first_seen": "2026-12-08",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-11-16",
   "title": "WCD Corporate and Leverage Finance Associate 1",
@@ -809,27 +833,17 @@
  "truist|wealth advisor associate|gainesville ga 49 miles away": {
   "company": "Truist",
   "first_seen": "2026-12-02",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-09-21",
   "title": "Wealth Advisor Associate",
   "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Gainesville-GA/Wealth-Advisor-Associate_R0119468/apply",
   "where": "Gainesville, GA (49 miles away)"
  },
- "truist|wholesale credit delivery wcd corporate and leverage finance associate|atlanta ga 23 miles away": {
-  "company": "Truist",
-  "first_seen": "2027-01-01",
-  "last_seen": "2027-01-01",
-  "notes": [],
-  "posted": "2026-12-18",
-  "title": "Wholesale Credit Delivery (WCD) Corporate and Leverage Finance Associate",
-  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/WCD-Corporate-and-Leverage-Finance-Associate_R0120899/apply",
-  "where": "Atlanta, GA (23 miles away)"
- },
  "wealthfront|client services representative|remote": {
   "company": "Wealthfront",
   "first_seen": "start",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [
    "asks for 1+ year of experience"
   ],
@@ -841,7 +855,7 @@
  "wells fargo|associate personal banker safe|peachtree city ga 43 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2027-01-01",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-29",
   "title": "Associate Personal Banker (SAFE)",
@@ -851,7 +865,7 @@
  "wells fargo|business banker lo sandy springs branch|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-28",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-17",
   "title": "Business Banker (LO) - Sandy Springs Branch",
@@ -861,7 +875,7 @@
  "wells fargo|business banker lo tucker ga|stone mountain ga 30 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2027-01-01",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-28",
   "title": "Business Banker (LO) - Tucker, GA",
@@ -871,7 +885,7 @@
  "wells fargo|business banker lo woodstock ga|woodstock ga 8 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2027-01-01",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-28",
   "title": "Business Banker (LO) - Woodstock, GA",
@@ -881,7 +895,7 @@
  "wells fargo|personal banker bilingual clairmont briarcliff|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-28",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-28",
   "title": "Personal Banker Bilingual Clairmont Briarcliff",
@@ -891,7 +905,7 @@
  "wells fargo|personal banker bilingual kennesaw cobb pkwy|kennesaw ga 0 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2027-01-01",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-29",
   "title": "Personal Banker Bilingual Kennesaw Cobb Pkwy",
@@ -901,7 +915,7 @@
  "wells fargo|personal banker bilingual prominence point|canton ga 16 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2027-01-01",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-29",
   "title": "Personal Banker Bilingual Prominence Point",
@@ -911,7 +925,7 @@
  "wells fargo|personal banker bilingual toco hills|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-28",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-23",
   "title": "Personal Banker Bilingual Toco Hills",
@@ -921,7 +935,7 @@
  "wells fargo|personal banker cross county plaza ga|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-28",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-21",
   "title": "Personal Banker Cross County Plaza GA",
@@ -931,7 +945,7 @@
  "wells fargo|personal banker lake joy pavillion|georgia city not listed": {
   "company": "Wells Fargo",
   "first_seen": "2027-01-01",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-30",
   "title": "Personal Banker Lake Joy Pavillion",
@@ -941,7 +955,7 @@
  "wells fargo|personal banker pooler ga|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2027-01-01",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-30",
   "title": "Personal Banker Pooler GA",
@@ -951,7 +965,7 @@
  "wells fargo|personal banker savannah mall|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2027-01-01",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-28",
   "title": "Personal Banker Savannah Mall",
@@ -961,7 +975,7 @@
  "wells fargo|personal banker shannon mall|union city ga 30 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2027-01-01",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-29",
   "title": "Personal Banker Shannon Mall",
@@ -971,7 +985,7 @@
  "wells fargo|personal banker south columbus ga|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-28",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-21",
   "title": "Personal Banker South Columbus GA",
@@ -981,7 +995,7 @@
  "wells fargo|personal banker stonebridge village|flowery branch ga 41 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-28",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-22",
   "title": "Personal Banker Stonebridge Village",
@@ -991,7 +1005,7 @@
  "wells fargo|personal banker west end|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2027-01-01",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-29",
   "title": "Personal Banker West End",
@@ -1001,7 +1015,7 @@
  "wells fargo|registered client associate|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-27",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-24",
   "title": "Registered Client Associate",
@@ -1011,7 +1025,7 @@
  "wells fargo|relationship banker lp milgen road columbus|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-28",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-21",
   "title": "Relationship Banker LP Milgen Road Columbus",
@@ -1021,7 +1035,7 @@
  "wells fargo|roving personal banker coastal georgia district savannah ga|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2027-01-01",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [],
   "posted": "2026-12-28",
   "title": "Roving Personal Banker Coastal Georgia District Savannah GA",
@@ -1031,7 +1045,7 @@
  "wells fargo|trust officer fiduciary specialist|atlanta ga 23 miles away": {
   "company": "Wells Fargo",
   "first_seen": "2026-12-28",
-  "last_seen": "2027-01-01",
+  "last_seen": "2027-01-02",
   "notes": [
    "listed at several locations"
   ],
